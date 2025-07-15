@@ -6,5 +6,5 @@ deploy:
   script:
     - echo "Deploying using sshpass..."
     - /opt/homebrew/bin/sshpass -p "$DEPLOY_PASSWORD" ssh -o StrictHostKeyChecking=no -l cwmel9586 192.168.2.91 "
-        cd /home/cw.melaka.gov.my/sitem-caj-warisan &&
+        cd sistem-caj-warisan &&
         git pull origin master"
