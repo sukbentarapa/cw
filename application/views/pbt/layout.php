@@ -127,18 +127,52 @@ function printDiv(divID) {
 </head>
 <body>
 	<div class="container">
-		<div class="row-fluid">
+		<!-- <div class="row-fluid">
 			<div class="span9">
 				<img src="<?php echo base_url(); ?>assets/img/melaka.png" alt="" style="height: 80px;margin-top: 12px;margin-left:8px;float:left">
 				<h3 style="margin-top:48px;margin-left:222px;">Selamat Datang ke Sistem Caj Warisan</h3>
 			</div>
 			<div class="span3">
 				<div style="margin-top:65px;float:right;">
+					Hello <?= $_SESSION['nama_user'] ?> <br /> 
 					<a href="<?php echo base_url(); ?>index.php/pbt/ubahsuai_katalaluan">Tukar Katalaluan</a> | 
 					<a href="<?php echo base_url(); ?>index.php/main/logout">Keluar</a>
 				</div>
 			</div>
+		</div> -->
+		<div style="
+		background-image: url('<?php echo base_url(); ?>assets/img/header.png');
+		background-size: cover;
+		background-position: fit;
+		padding: 20px;
+		color: white;
+		
+		box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+	">
+		<div class="row-fluid">
+			
+			<div class="span9" style="display: flex; align-items: center;">
+				<img src="<?php echo base_url(); ?>assets/img/melaka.png" alt="Logo" style="height: 60px; background: white; padding: 5px; border-radius: 5px;">
+				<div style="margin-left: 20px;">
+					<!-- <h3 style="margin: 0;">Selamat Datang ke</h3>
+					<p style="margin: 0; font-size: 18px;">Sistem Caj Warisan</p> -->
+				</div>
+			</div>
+
+			
+			<div class="span3 text-right" style="text-align: right; margin-top: 10px;">
+				<strong>
+					Hello <span><?php echo isset($_SESSION['nama_user']) ? htmlspecialchars($_SESSION['nama_user']) : 'Pengguna'; ?></span>
+				</strong>
+				<p style="font-style: italic;"><?= $_SESSION['nama_jabatan'] ?></p>
+				<a href="<?php echo base_url(); ?>index.php/pbt/ubahsuai_katalaluan" style="color: #ffffff; text-decoration: underline; margin-right: 10px;">Tukar Katalaluan</a>
+				<a href="<?php echo base_url(); ?>index.php/main/logout" style="color: #ffdddd; text-decoration: underline;">Keluar</a>
+				
+			</div>
 		</div>
+	</div>
+
+
 		<div class="row-fluid">
 			<div class="navbar">
 				<div class="navbar-inner">
@@ -203,8 +237,8 @@ function printDiv(divID) {
 			<hr>
 			<div class="span12">
 				<center>
-					© 2014, Dibangunkan oleh <br> Bahagian Teknologi Maklumat dan Komunikasi dengan kerjasama 
-					<p>Unit Kerajaan Tempatan dan Pihak Berkuasa Tempatan </p>
+					© 2014 - <?= date('Y')?> | Dibangunkan oleh Bahagian Teknologi Maklumat dan Komunikasi 
+					<br />dengan kerjasama Unit Kerajaan Tempatan dan Pihak Berkuasa Tempatan 
 					</center>
 			</div>
 		</div>

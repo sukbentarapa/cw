@@ -33,7 +33,7 @@ class Login_model extends CI_Model{
 	}
 	
 	public function login_pbt($noic,$katalaluan){
-	    $this->db->select('jabatan_users.nama,jabatan_users.id,jabatan_users.id_jabatan');
+	    $this->db->select('jabatan_users.nama,jabatan_users.id,jabatan_users.id_jabatan,jabatan.nama_jabatan');
 	    $this->db->from('jabatan_users');
 		$this->db->join('jabatan','jabatan.id = jabatan_users.id_jabatan');
 	    $this->db->where('jabatan_users.noic',$noic);

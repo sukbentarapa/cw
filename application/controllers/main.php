@@ -225,6 +225,7 @@ class Main extends CI_Controller {
 				$_SESSION['noic'] = $no_ic;
 				$_SESSION['iduser'] = $result->id;
 				$_SESSION['id_pbt'] = $result->id_jabatan;
+				$_SESSION['nama_jabatan'] = $result->nama_jabatan;
 				$_SESSION['jenis'] = 'w4r1s4n';
 				redirect('pbt');
 			}
