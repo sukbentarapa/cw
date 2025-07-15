@@ -24,7 +24,7 @@
 
 
 		<label style="margin-left:50px;">Senarai Hotel</label>
-		<select class="input span4" name="hotel" id="hotel">
+		<!-- <select class="input span4" name="hotel" id="hotel">
 			<option value="">Pilih Hotel</option>
 			<?php
 			foreach($hotels as $hotel):
@@ -33,7 +33,16 @@
 				<?php
 			endforeach;
 			?>
+		</select> -->
+		<select class="input span4 select2" name="hotel" id="hotel">
+			<option value="">Pilih Hotel</option>
+			<?php foreach($hotels as $hotel): ?>
+				<option value="<?php echo $hotel->id; ?>" <?php if(isset($id_hotel) && $id_hotel == $hotel->id) echo "selected"; ?>>
+					<?php echo $hotel->nama_hotel; ?>
+				</option>
+			<?php endforeach; ?>
 		</select>
+
 		
 		<input type="submit" name="btn_carian" class="btn btn-success" value="Cari" />
 	</form>
@@ -654,7 +663,9 @@ $(document).ready(function(){
  $('.catat').click(function(){
 	 //alert('test');
     var tahun = <?php echo $_POST['tahun'];?>;
-	 var id_hotel = <?php echo $_POST['hotel'];?>;
+	// var id_hotel = <?php echo $_POST['hotel'];?>;
+	var id_hotel = '<?php echo $_POST['hotel'];?>';
+
 	//alert(id_hotel);
 	//alert('hai');
 	//var userid = $(this).data('id');
@@ -681,5 +692,15 @@ $(document).ready(function(){
 });
 });
 </script>
+
+<script>
+$(document).ready(function() {
+    $('#hotel').select2({
+        placeholder: "Pilih Hotel",
+        allowClear: true
+    });
+});
+</script>
+
 
 		
