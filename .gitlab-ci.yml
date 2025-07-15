@@ -1,0 +1,10 @@
+deploy:
+  stage: deploy
+  tags:
+    - mac
+    - deploy
+  script:
+    - echo "Deploying using sshpass..."
+    - /opt/homebrew/bin/sshpass -p "$DEPLOY_PASSWORD" ssh -o StrictHostKeyChecking=no -l cwmel9586 192.168.2.91 "
+        cd /home/daftar.melaka.gov.my/luckydraw &&
+        git pull origin master"
