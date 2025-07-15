@@ -11,6 +11,9 @@
 <link rel="stylesheet" href="<?php echo base_url(); ?>assets/css/bootstrap-responsive.css">
 <link href="<?php echo base_url(); ?>assets/css/flick/jquery-ui-1.10.2.custom.css" rel="stylesheet">
 
+<!-- Select2 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
 <style type="text/css">
 .container {
     margin: 0 auto;
@@ -57,6 +60,15 @@
 	text-decoration: none;
 }
 
+/* Fix Select2 dropdown search input height */
+.select2-container .select2-search--dropdown .select2-search__field {
+    height: 34px !important; /* Match Bootstrap input height */
+    padding: 4px 6px;
+    font-size: 14px;
+    line-height: 1.42857143;
+}
+
+
 </style>
 
 <script src="<?php echo base_url(); ?>assets/js/jquery-1.9.1.js"></script>
@@ -74,7 +86,7 @@
 <script src="<?php echo base_url(); ?>sweetalert/sweetalert.js"></script>
 <!--sweetalert!-->
 
-
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
 <script type="text/javascript">
 function isNumberKey(evt){
