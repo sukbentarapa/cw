@@ -95,7 +95,7 @@ function isNumberKey(evt){
 				<div class="span6 offset3">
 					<p>
 					<center>
-					2014, Dibangunkan oleh <br> Bahagian Teknologi Maklumat dan Komunikasi dengan kerjasama 
+					2014 - <?= date('Y')?>, Dibangunkan oleh <br> Bahagian Teknologi Maklumat dan Komunikasi dengan kerjasama 
 					<p>Unit Kerajaan Tempatan dan Pihak Berkuasa Tempatan </p>
 					</center>
 					</p>
