@@ -96,7 +96,7 @@ function isNumberKey(evt){
 					<p>
 					<center>
 					© 2014 - <?= date('Y')?> | Dibangunkan oleh Bahagian Teknologi Maklumat dan Komunikasi dengan kerjasama 
-					Unit Kerajaan Tempatan dan Pihak Berkuasa Tempatan (Contoh untuk fazlin)
+					Unit Kerajaan Tempatan dan Pihak Berkuasa Tempatan
 					</center>
 					</p>
 				</div>
