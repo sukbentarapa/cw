@@ -94,6 +94,7 @@ $monthNames = [
 		<label style="margin-right: 10px;"><strong>Nama Hotel</strong></label>
 		<input type="text" class="input span3" name="hotel_name"
 			value="<?= isset($hotel_name) ? $hotel_name : '' ?>"
+			placeholder="(Optional) Masukkan nama hotel"
 			style="margin-right: 15px; vertical-align: middle;" />
 		
 		<label style="margin-right: 10px;"><strong>Tahun</strong></label>
