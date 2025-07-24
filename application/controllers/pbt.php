@@ -1802,6 +1802,21 @@ public function kemaskini_bil(){
 		$data['viewpost'] = "pbt/laporan_bayaran_hotel";
 		$this->load->view('pbt/layout', $data);
 	}
+
+	public function laporan_bayaran_hotel_by_month($tahun,$bulan){
+		if (!$tahun || !$bulan || !$_SESSION['id_pbt']) {
+        	show_error("Tahun dan bulan diperlukan.");
+    	}
+		$data['nav'] = 4;
+		
+		$id_pbt = $_SESSION['id_pbt'];
+		$data['items'] = $this->Bayaran_resit_model->laporan_bil_hotel_by_pbt_and_month($id_pbt,$tahun, $bulan);
+		$data['bulan'] = $bulan;
+		$data['tahun'] = $tahun;
+		$data['viewpost'] = "pbt/laporan_bayaran_hotel_by_month";
+		$this->load->view('pbt/layout', $data);
+	}
+
 	public function export_pdf_laporan_bayaran($tahun){
 		$id_pbt = $_SESSION['id_pbt'];
 		$items = $this->Bayaran_resit_model->laporan_bil_hotel_by_pbt($id_pbt,$tahun);

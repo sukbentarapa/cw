@@ -210,6 +210,37 @@ class Bayaran_resit_model extends CI_Model {
         return $query->result();
 	}
 
+	function laporan_bil_hotel_by_pbt_and_month($id_pbt, $tahun, $bulan = null)
+	{
+		$this->db->select('
+			hotels.id,
+			hotels.nama_hotel,
+			hotels.no_lesen,
+			SUM(bayaran_resit.bayaran) AS jumlah
+		');
+		
+		$this->db->from('hotels');
+		$this->db->join('bayaran_bulan', 'bayaran_bulan.id_hotel = hotels.id', 'left');
+		$this->db->join('bayaran_resit', 'bayaran_resit.id_bayaran_bulan = bayaran_bulan.id', 'left');
+		
+		$this->db->where('hotels.id_pbt', $id_pbt);
+		$this->db->where('hotels.status_hotel <>', 3);
+		$this->db->where("(hotels.tarikh_tamat = '0000-00-00' OR YEAR(hotels.tarikh_tamat) >= $tahun)");
+
+		$this->db->where('bayaran_bulan.tahun', $tahun);
+		$this->db->where('bayaran_resit.status_resit <>', 2);
+		$this->db->where('bayaran_resit.status_resit <>', 3);
+
+		if (!is_null($bulan)) {
+			$this->db->where('bayaran_bulan.bulan', $bulan);
+		}
+
+		$this->db->group_by('hotels.id');
+		$this->db->order_by('hotels.nama_hotel', 'asc');
+
+		return $this->db->get()->result();
+	}
+
 	function laporan_isytihar_hotel_by_pbt($id_pbt,$tahun){
 			$this->db->select('hotels.nama_hotel,hotels.no_lesen,
 			(select sum(bayaran_bulan.jumlah) as jumlah from bayaran_bulan where bayaran_bulan.bulan=1 and bayaran_bulan.tahun='.$tahun.' and bayaran_bulan.id_hotel=hotels.id and bayaran_bulan.status_bayaran <> 2 limit 1) as jan,
