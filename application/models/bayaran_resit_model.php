@@ -210,6 +210,182 @@ class Bayaran_resit_model extends CI_Model {
         return $query->result();
 	}
 
+	function laporan_bil_hotel_by_pbt_and_month($id_pbt, $tahun, $bulan = null)
+	{
+		$this->db->select('
+			hotels.id,
+			hotels.nama_hotel,
+			hotels.no_lesen,
+			SUM(bayaran_resit.bayaran) AS jumlah
+		');
+		
+		$this->db->from('hotels');
+		$this->db->join('bayaran_bulan', 'bayaran_bulan.id_hotel = hotels.id', 'left');
+		$this->db->join('bayaran_resit', 'bayaran_resit.id_bayaran_bulan = bayaran_bulan.id', 'left');
+		
+		$this->db->where('hotels.id_pbt', $id_pbt);
+		$this->db->where('hotels.status_hotel <>', 3);
+		$this->db->where("(hotels.tarikh_tamat = '0000-00-00' OR YEAR(hotels.tarikh_tamat) >= $tahun)");
+
+		$this->db->where('bayaran_bulan.tahun', $tahun);
+		$this->db->where('bayaran_resit.status_resit <>', 2);
+		$this->db->where('bayaran_resit.status_resit <>', 3);
+
+		if (!is_null($bulan)) {
+			$this->db->where('bayaran_bulan.bulan', $bulan);
+		}
+
+		$this->db->group_by('hotels.id');
+		$this->db->order_by('hotels.nama_hotel', 'asc');
+
+		return $this->db->get()->result();
+	}
+
+	public function laporan_isytihar_vs_bayaran_by_pbt($id_pbt, $tahun, $limit = 20, $offset = 0, $hotel_name = '')
+	{
+		$hotel_name_condition = '';
+		if (!empty($hotel_name)) {
+			$hotel_name_condition = " AND h.nama_hotel LIKE '%" . $this->db->escape_str($hotel_name) . "%'";
+		}
+
+		$sql = "
+			SELECT h.id, h.nama_hotel, h.no_lesen
+			FROM hotels h
+			WHERE h.id_pbt = $id_pbt
+				AND h.status_hotel <> 3
+				AND (h.tarikh_tamat = '0000-00-00' OR YEAR(h.tarikh_tamat) >= $tahun)
+				$hotel_name_condition
+			ORDER BY h.nama_hotel ASC
+			LIMIT $limit OFFSET $offset
+		";
+
+		$hotels = $this->db->query($sql)->result();
+
+		$result = [];
+
+		foreach ($hotels as $hotel) {
+			$data = [
+				'nama_hotel' => $hotel->nama_hotel,
+				'no_lesen'   => $hotel->no_lesen,
+				'isytihar'   => [],
+				'bayaran'    => [],
+				'beza'       => [],
+			];
+
+			for ($bulan = 1; $bulan <= 12; $bulan++) {
+				$isytihar = $this->db->query("
+					SELECT SUM(jumlah) as jumlah 
+					FROM bayaran_bulan 
+					WHERE id_hotel = {$hotel->id} 
+					AND bulan = $bulan 
+					AND tahun = $tahun 
+					AND status_bayaran <> 2
+				")->row()->jumlah;
+
+				$bayaran = $this->db->query("
+					SELECT SUM(br.bayaran) as jumlah 
+					FROM bayaran_bulan bb 
+					JOIN bayaran_resit br ON br.id_bayaran_bulan = bb.id
+					WHERE bb.id_hotel = {$hotel->id} 
+					AND bb.bulan = $bulan 
+					AND bb.tahun = $tahun 
+					AND br.status_resit <> 2 
+					AND br.status_resit <> 3
+				")->row()->jumlah;
+
+				$isytihar = floatval($isytihar);
+				$bayaran  = floatval($bayaran);
+
+				$data['isytihar'][$bulan] = $isytihar;
+				$data['bayaran'][$bulan]  = $bayaran;
+				$data['beza'][$bulan]     = $isytihar - $bayaran;
+			}
+
+			$result[] = $data;
+		}
+
+		return $result;
+	}
+
+
+	public function count_laporan_isytihar_vs_bayaran_by_pbt($id_pbt, $tahun, $hotel_name = '')
+	{
+		$this->db->from('hotels');
+		$this->db->where('id_pbt', $id_pbt);
+		$this->db->where('status_hotel <>', 3);
+		$this->db->where("(tarikh_tamat = '0000-00-00' OR YEAR(tarikh_tamat) >= $tahun)", NULL, FALSE);
+
+		if (!empty($hotel_name)) {
+			$this->db->like('nama_hotel', $hotel_name);
+		}
+
+		return $this->db->count_all_results();
+	}
+
+	public function total_summary_isytihar_vs_bayaran_by_pbt($id_pbt, $tahun, $hotel_name = '')
+	{
+		
+		$total_isytihar = array_fill(1, 12, 0);
+		$total_bayaran = array_fill(1, 12, 0);
+		
+		$hotel_name = trim($hotel_name);
+		$where_hotel_name = '';
+		if (!empty($hotel_name)) {
+			$hotel_name_escaped = $this->db->escape_like_str($hotel_name);
+			$where_hotel_name = "AND h.nama_hotel LIKE '%{$hotel_name_escaped}%'";
+		}
+
+		// ISYTIHAR
+		$isytihar_query = "
+			SELECT bb.bulan, SUM(bb.jumlah) AS total_isytihar
+			FROM bayaran_bulan bb
+			JOIN hotels h ON h.id = bb.id_hotel
+			WHERE h.id_pbt = $id_pbt
+				AND h.status_hotel <> 3
+				AND (h.tarikh_tamat = '0000-00-00' OR YEAR(h.tarikh_tamat) >= $tahun)
+				AND bb.tahun = $tahun
+				AND bb.status_bayaran <> 2
+				{$where_hotel_name}
+			GROUP BY bb.bulan
+		";
+		$isytihar_result = $this->db->query($isytihar_query)->result();
+		foreach ($isytihar_result as $row) {
+			$total_isytihar[(int)$row->bulan] = floatval($row->total_isytihar);
+		}
+
+		// BAYARAN
+		$bayaran_query = "
+			SELECT bb.bulan, SUM(br.bayaran) AS total_bayaran
+			FROM bayaran_bulan bb
+			JOIN bayaran_resit br ON br.id_bayaran_bulan = bb.id
+			JOIN hotels h ON h.id = bb.id_hotel
+			WHERE h.id_pbt = $id_pbt
+				AND h.status_hotel <> 3
+				AND (h.tarikh_tamat = '0000-00-00' OR YEAR(h.tarikh_tamat) >= $tahun)
+				AND bb.tahun = $tahun
+				AND br.status_resit NOT IN (2,3)
+				{$where_hotel_name}
+			GROUP BY bb.bulan
+		";
+		$bayaran_result = $this->db->query($bayaran_query)->result();
+		foreach ($bayaran_result as $row) {
+			$total_bayaran[(int)$row->bulan] = floatval($row->total_bayaran);
+		}
+
+		// BEZA
+		$total_beza = array();
+		for ($i = 1; $i <= 12; $i++) {
+			$total_beza[$i] = $total_isytihar[$i] - $total_bayaran[$i];
+		}
+
+		return [
+			'isytihar' => $total_isytihar,
+			'bayaran'  => $total_bayaran,
+			'beza'     => $total_beza,
+		];
+	}
+
+
 	function laporan_isytihar_hotel_by_pbt($id_pbt,$tahun){
 			$this->db->select('hotels.nama_hotel,hotels.no_lesen,
 			(select sum(bayaran_bulan.jumlah) as jumlah from bayaran_bulan where bayaran_bulan.bulan=1 and bayaran_bulan.tahun='.$tahun.' and bayaran_bulan.id_hotel=hotels.id and bayaran_bulan.status_bayaran <> 2 limit 1) as jan,

@@ -41,6 +41,7 @@
 							<th>Jumlah</th>
 							<th style="width:200px">40%</th>
 							<th style="width:200px">60%</th>
+							<th style="width:200px">Detail</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -62,6 +63,18 @@
 							</td>
 							<td>
 								<input type="text" name="j_ukt[]" class="j_ukt input span12" readonly="true">
+							</td>
+							<td>
+								<a href="#" 
+									class="btn btn-success btn-small lihat-butiran-btn" 
+									data-base-url="<?php echo base_url(); ?>index.php/pbt/laporan_bayaran_hotel_by_month/" 
+									target="_blank"
+									style="padding:4px 8px; font-size:12px;">
+									<img src="<?php echo base_url(); ?>assets/img/information.png" 
+											alt="icon" 
+											style="width:14px; height:14px; margin-right:4px; vertical-align:middle;"> 
+									Lihat Butiran Bayaran
+									</a>
 							</td>
 						</tr>
 					</tbody>
@@ -301,6 +314,9 @@ $(document).ready(function(){
 							prot.find(".j_pbt").attr("value", sum_40);
 							prot.find(".tahun_vals").attr("value", tahun_val);
 							prot.find(".bulan_vals").attr("value", bulan_val);
+							var base_url = prot.find('.lihat-butiran-btn').data('base-url');
+							var final_url = base_url + tahun_val + '/' + bulan_val;
+							prot.find('.lihat-butiran-btn').attr('href', final_url);
 							master.find("tbody").append(prot);
 							// $('#tambah_kutipan_dialog').dialog('close');
 							$('.resit_bulanan').number(true, 2);

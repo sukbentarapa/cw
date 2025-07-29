@@ -1540,6 +1540,57 @@ public function kemaskini_bil(){
 		$this->load->view('pbt/layout', $data);
 	}
 
+	public function laporan_isytihar_vs_bayaran_hotel($tahun = null, $offset = 0)
+	{
+		$data['nav'] = 4;
+		$id_pbt = $_SESSION['id_pbt'];
+		$data['items'] = [];
+		$data['hotel_name'] = '';
+		
+		if ($this->input->post('btn_carian')) {
+			$tahun = $this->input->post('tahun', TRUE);
+			$hotel_name = $this->input->post('hotel_name', TRUE);
+			redirect('pbt/laporan_isytihar_vs_bayaran_hotel/' . $tahun . '?hotel_name=' . urlencode($hotel_name));		
+		}
+
+		if($tahun) {
+			$data['tahun'] = $tahun;
+			$hotel_name = $this->input->get('hotel_name', TRUE);
+			$offset = (int) $this->uri->segment(4, 0);
+			$data['offset'] = $offset;
+			$data['hotel_name'] = $hotel_name;
+
+			$this->load->helper('pagination');
+			$this->load->library('pagination');
+			
+			$data['total_rows'] =  $this->Bayaran_resit_model->count_laporan_isytihar_vs_bayaran_by_pbt($id_pbt, $tahun, $hotel_name);
+			
+			$config['suffix'] = '?hotel_name=' . urlencode($hotel_name);
+		
+			$config = get_bootstrap_pagination_config(
+				site_url('pbt/laporan_isytihar_vs_bayaran_hotel/' . $tahun),
+				$data['total_rows'],
+				20,
+				4
+			);
+			$this->pagination->initialize($config);
+
+			$data['items'] = $this->Bayaran_resit_model
+				->laporan_isytihar_vs_bayaran_by_pbt($id_pbt, $tahun, $config['per_page'], $offset, $hotel_name);
+
+				
+				$data['total_summary'] = $this->Bayaran_resit_model->total_summary_isytihar_vs_bayaran_by_pbt($id_pbt, $tahun, $hotel_name);
+
+
+			$data['pagination_links'] = $this->pagination->create_links();
+		}
+		
+		$data['tahuns'] = $this->Hotel_model->cbx_tahuns();
+		$data['viewpost'] = "pbt/laporan_isytihar_vs_bayaran_hotel";
+		$this->load->view('pbt/layout', $data);
+	}
+
+
 	public function laporan_tunggakan_hotel(){
 		$data['nav'] = 4;
 		if($this->input->post('btn_carian')){
@@ -1802,6 +1853,21 @@ public function kemaskini_bil(){
 		$data['viewpost'] = "pbt/laporan_bayaran_hotel";
 		$this->load->view('pbt/layout', $data);
 	}
+
+	public function laporan_bayaran_hotel_by_month($tahun,$bulan){
+		if (!$tahun || !$bulan || !$_SESSION['id_pbt']) {
+        	show_error("Tahun dan bulan diperlukan.");
+    	}
+		$data['nav'] = 4;
+		
+		$id_pbt = $_SESSION['id_pbt'];
+		$data['items'] = $this->Bayaran_resit_model->laporan_bil_hotel_by_pbt_and_month($id_pbt,$tahun, $bulan);
+		$data['bulan'] = $bulan;
+		$data['tahun'] = $tahun;
+		$data['viewpost'] = "pbt/laporan_bayaran_hotel_by_month";
+		$this->load->view('pbt/layout', $data);
+	}
+
 	public function export_pdf_laporan_bayaran($tahun){
 		$id_pbt = $_SESSION['id_pbt'];
 		$items = $this->Bayaran_resit_model->laporan_bil_hotel_by_pbt($id_pbt,$tahun);
