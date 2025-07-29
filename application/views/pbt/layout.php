@@ -125,7 +125,7 @@ function printDiv(divID) {
 
 </script>
 </head>
-<body>update
+<body>
 	<div class="container">
 		<!-- <div class="row-fluid">
 			<div class="span9">
