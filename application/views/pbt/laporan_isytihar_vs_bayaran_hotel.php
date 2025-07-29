@@ -91,12 +91,6 @@ $monthNames = [
 		if (isset($form1_errors)) echo $form1_errors;
 		?>
 		
-		<label style="margin-right: 10px;"><strong>Nama Hotel</strong></label>
-		<input type="text" class="input span3" name="hotel_name"
-			value="<?= isset($hotel_name) ? $hotel_name : '' ?>"
-			placeholder="(Optional) Masukkan nama hotel"
-			style="margin-right: 15px; vertical-align: middle;" />
-		
 		<label style="margin-right: 10px;"><strong>Tahun</strong></label>
 		<select name="tahun" class="input span2" style="margin-right: 15px; vertical-align: middle;">
 			<option value="">Pilih Tahun</option>
@@ -106,6 +100,12 @@ $monthNames = [
 				</option>
 			<?php endforeach; ?>
 		</select>
+
+		<label style="margin-right: 10px;"><strong>Nama Hotel</strong></label>
+		<input type="text" class="input span3" name="hotel_name"
+			value="<?= isset($hotel_name) ? $hotel_name : '' ?>"
+			placeholder="(Optional) Masukkan nama hotel"
+			style="margin-right: 15px; vertical-align: middle;" />
 		
 		<input type="submit" name="btn_carian" value="🔍 Cari" class="btn btn-success" style="vertical-align: middle;" />
 
