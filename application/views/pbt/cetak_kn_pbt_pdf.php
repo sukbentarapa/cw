@@ -9,11 +9,11 @@
 
 </style>
 
-
 <table style="padding-top:20px;">
 		<tr>
-			<td style="width: 12%">	<img src="<?=FCPATH ?>assets/img/<?php echo $pbt->gambar_jabatan; ?>" style="margin-top:10px;height:100px;margin-bottom: 8px;float:left;margin-left:210px;">
-			</td> 
+			<td style="width: 12%">	<img src="./assets/img/<?php echo $pbt->gambar_jabatan; ?>" style="margin-top:10px;height:100px;margin-bottom: 8px;float:left;margin-left:210px;">
+			</td>
+
 		<td width="55%">
 		<?php echo $pbt->nama_jabatan; ?><br>
 		<?php echo $pbt->alamat; ?>

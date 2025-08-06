@@ -210,13 +210,18 @@ function printDiv(divID) {
 									<a href="#" <?php if($nav == 4){ echo 'id="main_nav"'; } ?> class="dropdown-toggle" data-toggle="dropdown">Laporan<b class="caret"></b></a>
 									<ul class="dropdown-menu">
 										<li><a href="<?php echo base_url(); ?>index.php/pbt/laporan_hotel">Laporan Individu Hotel</a></li>
-										<li><a href="<?php echo base_url(); ?>index.php/pbt/laporan_isytihar_hotel">Laporan Isytihar Bayaran Hotel</a></li>
+										<li class="divider"></li>
+										<li><a href="<?php echo base_url(); ?>index.php/pbt/laporan_isytihar_hotel">Laporan Istihar Bayaran Hotel</a></li>
 										<li><a href="<?php echo base_url(); ?>index.php/pbt/laporan_bayaran_hotel">Laporan Kutipan Bayaran Hotel</a></li>
+										<li><a href="<?php echo base_url(); ?>index.php/pbt/laporan_isytihar_vs_bayaran_hotel">Laporan Perbezaan Kutipan</a></li>
+										<li class="divider"></li>
 										<li><a href="<?php echo base_url(); ?>index.php/pbt/laporan_ringkasan">Laporan Ringkasan (Post Exco)</a></li>
 										<li><a href="<?php echo base_url(); ?>index.php/pbt/laporan_ringkasan_ukt">Laporan Ringkasan (Post Exco) UKT</a></li>
+										<li class="divider"></li>
 										<li><a href="<?php echo base_url(); ?>index.php/pbt/laporan_ringkasan_pbt">Laporan Terkumpul(Hotel Ke PBT)</a></li>
 										<li><a href="<?php echo base_url(); ?>index.php/pbt/senarai_cetak_penyata">Laporan Kunci Bil PBT ke UKT</a></li>
 										<li><a href="<?php echo base_url(); ?>index.php/pbt/senarai_enampuluh">Senarai bayaran 60% ke UKT  </a></li>
+										<li class="divider"></li>
 										<li><a href="<?php echo base_url(); ?>index.php/pbt/cari_bil_rev">Carian Bil</a></li>
 										<li><a href="<?php echo base_url(); ?>index.php/pbt/laporan_tunggakan_hotel">Laporan Tunggakan Hotel</a></li>
 										<li><a href="<?php echo base_url(); ?>index.php/pbt/senarai_jana_notis">Laporan Notis Tunggakan</a></li>
