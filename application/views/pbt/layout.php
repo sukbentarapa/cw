@@ -134,7 +134,7 @@ function printDiv(divID) {
 			</div>
 			<div class="span3">
 				<div style="margin-top:65px;float:right;">
-					Hello <?= $_SESSION['nama_user'] ?> <br /> 
+					Hello <?= $this->session->userdata('nama_user') ?> <br />
 					<a href="<?php echo base_url(); ?>index.php/pbt/ubahsuai_katalaluan">Tukar Katalaluan</a> | 
 					<a href="<?php echo base_url(); ?>index.php/main/logout">Keluar</a>
 				</div>
@@ -162,9 +162,9 @@ function printDiv(divID) {
 			
 			<div class="span3 text-right" style="text-align: right; margin-top: 10px;">
 				<strong>
-					Hello <span><?php echo isset($_SESSION['nama_user']) ? htmlspecialchars($_SESSION['nama_user']) : 'Pengguna'; ?></span>
+					Hello <span><?php echo $this->session->userdata('nama_user') ? htmlspecialchars($this->session->userdata('nama_user')) : 'Pengguna'; ?></span>
 				</strong>
-				<p style="font-style: italic;"><?= $_SESSION['nama_jabatan'] ?></p>
+				<p style="font-style: italic;"><?= $this->session->userdata('nama_jabatan') ?></p>
 				<a href="<?php echo base_url(); ?>index.php/pbt/ubahsuai_katalaluan" style="color: #ffffff; text-decoration: underline; margin-right: 10px;">Tukar Katalaluan</a>
 				<a href="<?php echo base_url(); ?>index.php/main/logout" style="color: #ffdddd; text-decoration: underline;">Keluar</a>
 				

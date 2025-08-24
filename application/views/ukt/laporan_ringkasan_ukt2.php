@@ -323,11 +323,10 @@ ul.sub-level li {
 
 <input type="button" onclick="tableToExcel('testTable', 'sheet1')" value="Export to Excel">
 <?php
-$result = mysql_query("SELECT * from bayaran_resit
-
-join bayaran_bulan on bayaran_resit.id_bayaran_bulan=bayaran_bulan.id
-
-group by bayaran_bulan.tahun order by bayaran_bulan.tahun");
+$CI =& get_instance();
+$CI->load->model('Bayaran_resit_model');
+$CI->load->model('Jabatan_model');
+$result = $CI->Bayaran_resit_model->get_laporan_ringkasan_pbt_tahunan();
 
 $n=1;
 
@@ -337,7 +336,7 @@ $totalKeseluruhan = 0;
 
 $totalKeseluruhan_60 =0;
 
-$resultK = mysql_query("SELECT id,nama_singkat from jabatan where kat_jabatan=1 order by rank asc;");
+$resultK = $CI->Jabatan_model->get_jabatan_by_kat_jabatan();
 
 if(!isset($_POST['Submit'])){
 
@@ -351,16 +350,16 @@ echo "<tr>";
 echo "<th bgcolor='#99FF33' width=50>".'BIL'."</th>";
 echo "<th bgcolor='#99FF33' width=350>". 'TAHUN' ."</th>";
 
-while($rowK = mysql_fetch_array($resultK))
+foreach($resultK as $rowK)
 
   {
 
-echo "<th bgcolor='#99FF33' width=250>". $rowK['nama_singkat'] ."</th>";}
+echo "<th bgcolor='#99FF33' width=250>". $rowK->nama_singkat ."</th>";}
 echo "</tr>";
 
-while($row = mysql_fetch_array($result))
+foreach($result as $row)
   {
-$resultK1 = mysql_query("SELECT id from jabatan where kat_jabatan=1 order by rank asc;");	  
+$resultK1 = $CI->Jabatan_model->get_jabatan_by_kat_jabatan();
 echo "<tr bgcolor=#FFFFFF onMouseOver=this.bgColor='#ECE5B6'; onMouseOut=this.bgColor='#FFFFFF';>";
 
 echo "<td align='center'>" . $n++ . "&nbsp;</td>";
@@ -379,20 +378,13 @@ while($rowK1 = mysql_fetch_array($resultK1))
 
 
 $jumlah=0;
-	  $tahun=$row['tahun'];
+	  $tahun=$row->tahun;
 
-	  $id_pbt = $rowK1['id'];
+	  $id_pbt = $rowK1->id;
 
-	  $result1 = mysql_query("select sum(bayaran_bulan.jumlah) from bayaran_bulan
-	  join hotels on hotels.id=bayaran_bulan.id_hotel where bayaran_bulan.tahun=$tahun and hotels.id_pbt=$id_pbt
-	  and bayaran_bulan.status_bayaran <> 2 limit 1
-	  ");
+	  $row1 = $result1_v5[$tahun][$id_pbt];
 
-
-
-	  $row1 = mysql_fetch_array($result1 );
-
-	  $num_rows = $row1[0];
+	  $num_rows = ($row1) ? $row1->jumlah : 0;
 
 
 

@@ -84,7 +84,7 @@ class Jabatan_model extends CI_Model {
 	}
 
 	function show_pbt_only2(){
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$this->db->select('*');
 		$this->db->from('jabatan');
 		$this->db->where("id", $id_pbt);
@@ -129,4 +129,22 @@ function tahun(){
 		return FALSE;
 	}
 
+	function get_jabatan_by_id($id_jab){
+		$this->db->select('id');
+		$this->db->from('jabatan');
+		$this->db->where('kat_jabatan', 1);
+		$this->db->where('id', $id_jab);
+		$this->db->order_by('rank', 'asc');
+		$query = $this->db->get();
+		return $query->result();
+	}
+
+	function get_jabatan_by_kat_jabatan(){
+		$this->db->select('id,nama_singkat');
+		$this->db->from('jabatan');
+		$this->db->where('kat_jabatan', 1);
+		$this->db->order_by('rank', 'asc');
+		$query = $this->db->get();
+		return $query->result();
+	}
 }

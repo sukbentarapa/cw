@@ -23,14 +23,13 @@ class Ukt extends CI_Controller {
 	}
 	
 	function check_session(){
-		session_start();
-		if(!isset($_SESSION['jenis'])){
+		if(!$this->session->userdata('jenis')){
 		   redirect('main');
 		}else{
-			if($_SESSION['jenis'] != 'w4r1s4n'){
+			if($this->session->userdata('jenis') != 'w4r1s4n'){
 				redirect('main');
 			}
-			if(!isset($_SESSION['id_jabatan'])){
+			if(!$this->session->userdata('id_jabatan')){
 				redirect('main');
 			}
 		}
@@ -38,8 +37,8 @@ class Ukt extends CI_Controller {
 	
 	public function index(){
 		$data['nav'] = 1;
-		$id_user = $_SESSION['iduser'];
-		$id_jabatan = $_SESSION['id_jabatan'];
+		$id_user = $this->session->userdata('iduser');
+		$id_jabatan = $this->session->userdata('id_jabatan');
 		$user = $this->Jabatan_model->senarai_admin($id_user,$id_jabatan);
 		$count = $this->Bayaran_bulan_model->jum_kunci();
 		
@@ -210,9 +209,9 @@ class Ukt extends CI_Controller {
 		$this->form_validation->set_rules('laras_tambah','Pelarasan Tambah');
 		$this->form_validation->set_rules('laras_tolak','Pelarasan Tolak');
 		$this->form_validation->set_rules('catatan_laras','Catatan');
-			$pbt_user = $_SESSION['nama_user'];
-			$pbt_ic = $_SESSION['noic'];
-			$pbt_iduser = $_SESSION['iduser'];
+			$pbt_user = $this->session->userdata('nama_user');
+			$pbt_ic = $this->session->userdata('noic');
+			$pbt_iduser = $this->session->userdata('iduser');
 
 			$now = DATE("d-m-Y H:i:s",date_default_timezone_set("Asia/Kuala_Lumpur"));
 			$now2 = date("Y-m-d");
@@ -1691,7 +1690,7 @@ public function export_excel_view_senarai_hotel($id_pbt,$id_kunci_kn){
 
 	public function ubahsuai_katalaluan(){
 		$data['nav'] = 1;
-		$id_user = $_SESSION['iduser'];
+		$id_user = $this->session->userdata('iduser');
 		if($this->input->post('btn_submit')){
 			$this->load->helper(array('form'));
 			$this->form_validation->set_rules('old_psw','katalaluan lama', 'trim|required', 'xss_clean');
@@ -1759,8 +1758,8 @@ public function export_excel_view_senarai_hotel($id_pbt,$id_kunci_kn){
 			$id_kunci_kn = $this->input->post('id_kunci_kn', TRUE);
 			$tarikh_kunci = $this->input->post('tarikh_kunci', TRUE);
 			
-			$ukt_user = $_SESSION['nama_user'];
-			$ukt_ic = $_SESSION['noic'];
+			$ukt_user = $this->session->userdata('nama_user');
+			$ukt_ic = $this->session->userdata('noic');
 						
 			// $bayaran_bulanan_val = $this->input->post('bayaran_bulanan', TRUE);
 			$id_pbt = $this->input->post('pbt1', TRUE);
@@ -1954,7 +1953,7 @@ function update_bayaran_resit($id){
 		$data['nav'] = 6;
 		$data['message'] = '';
 		$data['item'] = $this->Hotel_model->detail_berita();
-		$id_user = $_SESSION['noic'];
+		$id_user = $this->session->userdata('noic');
 		$this->load->helper(array('form'));
 		
 		$this->form_validation->set_rules('catatan','catatan', 'trim|required', 'xss_clean');

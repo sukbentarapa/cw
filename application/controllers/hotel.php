@@ -19,11 +19,10 @@ class Hotel extends CI_Controller {
 	}
 	
 	function check_session(){
-		session_start();
-		if(!isset($_SESSION['jenis'])){
+		if(!$this->session->userdata('jenis')){
 		   redirect('main');
 		}else{
-			if($_SESSION['jenis'] != 'w4r1s4n'){
+			if($this->session->userdata('jenis') != 'w4r1s4n'){
 				redirect('main');
 			}
 		}
@@ -69,7 +68,7 @@ class Hotel extends CI_Controller {
 			$current_month = $p_bulan;
 		}
 		
-		$iduser = $_SESSION['iduser'];
+		$iduser = $this->session->userdata('iduser');
 		$data['bilik'] = $this->Bayaran_harian_model->bilik($current_year,$current_month,$iduser);
 		$data['tahuns'] = $this->Hotel_model->cbx_tahuns();
 		$data['p_year'] = $current_year;
@@ -380,7 +379,7 @@ class Hotel extends CI_Controller {
 		// $current_year = date("Y");
 		// $current_month = date("m");
 		$data['nav'] = 3;
-		$iduser = $_SESSION['iduser'];
+		$iduser = $this->session->userdata('iduser');
 		if($this->input->post('btn_carian')){
 			$mula = $this->input->post('dari', TRUE);
 			$hingga = $this->input->post('hingga', TRUE);
@@ -420,7 +419,7 @@ class Hotel extends CI_Controller {
 	
 	public function cetak_bil1($id_bayaran){ // Baru 29-1-2014
 		$data['nav'] = 4;
-		$id_pbt = $_SESSION['id_pbt_user'];
+		$id_pbt = $this->session->userdata('id_pbt_user');
 		$results = $this->Bayaran_resit_model->count_bulantahun_resit($id_pbt,$id_bayaran);
 		$tahun = $results->tahun;
 		$bulan = $results->bulan;
@@ -557,7 +556,7 @@ class Hotel extends CI_Controller {
 			}
 		}
 		
-		$iduser = $_SESSION['iduser'];
+		$iduser = $this->session->userdata('iduser');
 		//////semak caj untuk tahun lepas atau caj terbaru////////////////
 		$t_caj = $this->Hotel_model->tarikh_caj();
 		$t_caj_f = $t_caj->tarikh_kuatkuasa;
@@ -588,7 +587,7 @@ class Hotel extends CI_Controller {
 	////////////////////////////////cetak kunci untuk hotel//////////////////////////
 	public function cetak_kunci($id_bayaran){ // Baru 29-1-2014
 		$data['nav'] = 4;
-		$id_pbt = $_SESSION['id_pbt_user'];
+		$id_pbt = $this->session->userdata('id_pbt_user');
 		$results = $this->Bayaran_resit_model->count_bulantahun_resit($id_pbt,$id_bayaran);
 		$tahun = $results->tahun;
 		$bulan = $results->bulan;
@@ -722,7 +721,7 @@ class Hotel extends CI_Controller {
 			}
 		}
 		
-		$iduser = $_SESSION['iduser'];
+		$iduser = $this->session->userdata('iduser');
 		$data['j1'] = $this->Bayaran_resit_model->sum_bayaran_resit($id_bayaran);
 		$data['j2'] = $this->Bayaran_bulan_model->sum_bayaran_bulan($id_bayaran);
 		$data['resit'] = $this->Bayaran_resit_model->last_bayaran_resit($id_bayaran);
@@ -758,7 +757,7 @@ class Hotel extends CI_Controller {
 				$jumlah_besar = $this->input->post('jumlah_besar', TRUE);
 				// $no_bil = 'MBMB' + date("Y") + '0001';
 				$tarikh = date("y-m-d");
-				$iduser = $_SESSION['iduser'];
+				$iduser = $this->session->userdata('iduser');
 				
 				$form_data = array(
 					'jumlah_bilik'=>($this->input->post('jumlah_bilik', TRUE)),
@@ -812,7 +811,7 @@ class Hotel extends CI_Controller {
 		$data['nav'] = 5;
 		// $data['url_link'] = 5;
 		$data['message'] = '';
-		$iduser = $_SESSION['iduser'];
+		$iduser = $this->session->userdata('iduser');
 		$this->load->helper(array('form'));
 		$this->form_validation->set_rules('no_lesen','no lesen', 'trim|required', 'xss_clean');
 		$this->form_validation->set_rules('jabatan','jabatan', 'trim|required', 'xss_clean');
@@ -852,14 +851,13 @@ class Hotel extends CI_Controller {
 	}
 	
 	public function logout(){
-		session_start();
-        session_destroy();
+		$this->session->sess_destroy();
 		redirect('main');
 	}
 
 	public function ubahsuai_katalaluan(){
 		$data['nav'] = 1;
-		$id_user = $_SESSION['iduser'];
+		$id_user = $this->session->userdata('iduser');
 		if($this->input->post('btn_submit')){
 			$this->load->helper(array('form'));
 			$this->form_validation->set_rules('old_psw','katalaluan lama', 'trim|required', 'xss_clean');

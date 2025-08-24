@@ -165,5 +165,30 @@ class Kn_bayaran_model extends CI_Model {
 	}
 	
 	
-	
+	function get_sum_jumlah_by_tahun_pbt($tahun, $id_pbt){
+		$this->db->select_sum('jumlah');
+		$this->db->from('kn_bayaran');
+		$this->db->join('kunci_kn', 'kn_bayaran.id_kunci_kn = kunci_kn.id');
+		$this->db->where('YEAR(kunci_kn.tarikh_bayar)', $tahun);
+		$this->db->where('kunci_kn.id_pbt', $id_pbt);
+		$query = $this->db->get();
+		if( $query->num_rows() > 0 ) {
+			return $query->row();
+		} else {
+			return false;
+		}
+	}
+
+	function get_sum_jumlah_by_pbt($id_pbt){
+		$this->db->select_sum('jumlah');
+		$this->db->from('kn_bayaran');
+		$this->db->join('kunci_kn', 'kn_bayaran.id_kunci_kn = kunci_kn.id');
+		$this->db->where('kunci_kn.id_pbt', $id_pbt);
+		$query = $this->db->get();
+		if( $query->num_rows() > 0 ) {
+			return $query->row();
+		} else {
+			return false;
+		}
+	}
 }

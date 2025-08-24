@@ -26,14 +26,13 @@ class Pbt extends CI_Controller {
 	}
 	
 	function check_session(){
-		session_start();
-		if(!isset($_SESSION['jenis'])){
+		if(!$this->session->userdata('jenis')){
 		   redirect('main');
 		}else{
-			if($_SESSION['jenis'] != 'w4r1s4n'){
+			if($this->session->userdata('jenis') != 'w4r1s4n'){
 				redirect('main');
 			}
-			if(!isset($_SESSION['id_pbt'])){
+			if(!$this->session->userdata('id_pbt')){
 				redirect('main');
 			}
 		}
@@ -139,7 +138,7 @@ class Pbt extends CI_Controller {
 	
 		$num = 1;
 		
-			$id_pbt = $_SESSION['id_pbt'];
+			$id_pbt = $this->session->userdata('id_pbt');
 
 			//////untuk create no bil bila pbt kunci ke kerajaan negeri///////////////////////////
 			$senarai_pbt = $this->Kunci_kn_model->list_pbt($id_pbt);
@@ -197,7 +196,7 @@ public function view_senarai_hotel($id_pbt,$id_kunci_kn){
 	
 		$num = 1;
 		
-			$id_pbt = $_SESSION['id_pbt'];
+			$id_pbt = $this->session->userdata('id_pbt');
 			$query['pbt'] = $this->Jabatan_model->detail_jabatan($id_pbt);
 			$query['kunci'] = $this->Kunci_kn_model->detail_senarai_kunci_pbt($id_pbt,$id_kunci_kn);
 			$html = $this->load->view("pbt/view_senarai_hotel",$query,TRUE);
@@ -306,7 +305,7 @@ public function kemaskini_password($id_hotel = null){
 			// $this->form_validation->set_error_delimiters('<span class="alert alert-error">', '</span>');
 			//$this->form_validation->set_rules('no_lesen','no. lesen', 'trim|required', 'xss_clean');
 			$this->form_validation->set_rules('katalaluan','katalaluan', 'trim|required', 'xss_clean');
-			$katalaluan = mysql_real_escape_string($this->input->post('katalaluan', TRUE));
+			$katalaluan = $this->db->escape_str($this->input->post('katalaluan', TRUE));
 			$password = sha1($katalaluan);
 			if($this->input->post('btn_submit')){
 				if ($this->form_validation->run() == FALSE ){
@@ -496,7 +495,7 @@ $data['tahuns'] = $this->Hotel_model->cbx_tahuns();
 
 public function kemaskini_bil(){
 		$data['nav'] = 7;
-		$id_user = $_SESSION['noic'];
+		$id_user = $this->session->userdata('noic');
 		
 		if($this->input->post('btn_cari')){
 			$this->load->helper(array('form'));
@@ -665,7 +664,7 @@ public function kemaskini_bil(){
 	
 	public function cetak_bil($id_bayaran,$iduser){ // Baru 29-1-2014
 		$data['nav'] = 7;
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$results = $this->Bayaran_resit_model->count_bulantahun_resit($id_pbt,$id_bayaran);
 		$tahun = $results->tahun;
 		$bulan = $results->bulan;
@@ -856,7 +855,7 @@ public function kemaskini_bil(){
 		$data['nav'] = 4;
 		if($this->input->post('no_bil')){
 		$no_bil2 = $this->input->post('no_bil', TRUE);
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$data['no_bil'] = $this->Bayaran_bulan_model->cari_no_bil($no_bil2,$id_pbt);
 		$data['no_bil_all'] = $this->Bayaran_bulan_model->cari_no_bil_all($id_pbt);
 		}
@@ -870,7 +869,7 @@ public function kemaskini_bil(){
 		///////sebelum ni ada problem bila search blank page...dah sisasat mase quary takboleh select * kena declare field apa nak////////////////////
 		$data['nav'] = 4;
 		$no_bil2 = $this->input->post('no_bil', TRUE);
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 
 		$data['no_bil'] = $this->Bayaran_bulan_model->cari_no_bil2($no_bil2);
 		$data['no_bil_all'] = $this->Bayaran_bulan_model->cari_no_bil_all2();
@@ -887,7 +886,7 @@ public function kemaskini_bil(){
 		$data['nav'] = 4;
 		if($this->input->post('no_bil')){
 		$no_bil2 = $this->input->post('no_bil', TRUE);
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$data['no_bil'] = $this->Bayaran_bulan_model->cari_no_bil($no_bil2,$id_pbt);
 		$data['no_bil_all'] = $this->Bayaran_bulan_model->cari_no_bil_all($id_pbt);
 		}
@@ -900,7 +899,7 @@ public function kemaskini_bil(){
 
 		public function pbt_cetak1($id_bayaran,$iduser){ // Baru 29-1-2014
 		$data['nav'] = 7;
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$results = $this->Bayaran_resit_model->count_bulantahun_resit($id_pbt,$id_bayaran);
 		$tahun = $results->tahun;
 		$bulan = $results->bulan;
@@ -1099,7 +1098,7 @@ public function kemaskini_bil(){
 	// Profile user.. untun tukar katalaluan
 	public function ubahsuai_katalaluan(){
 		$data['nav'] = 1;
-		$id_user = $_SESSION['iduser'];
+		$id_user = $this->session->userdata('iduser');
 		if($this->input->post('btn_submit')){
 			$this->load->helper(array('form'));
 			$this->form_validation->set_rules('old_psw','katalaluan lama', 'trim|required', 'xss_clean');
@@ -1137,7 +1136,7 @@ public function kemaskini_bil(){
 
 	public function cetak_kunci_kn(){
 		$data['nav'] = 5;
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		
 		//////untuk create no bil bila pbt kunci ke kerajaan negeri///////////////////////////
 			$senarai_pbt = $this->Kunci_kn_model->list_pbt($id_pbt);
@@ -1159,7 +1158,7 @@ public function kemaskini_bil(){
 
 		public function cetak_kunci_kn_rev(){
 		$data['nav'] = 20;
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		
 		//////untuk create no bil bila pbt kunci ke kerajaan negeri///////////////////////////
 			$senarai_pbt = $this->Kunci_kn_model->list_pbt($id_pbt);
@@ -1216,10 +1215,10 @@ public function kemaskini_bil(){
 			// for($i=0; $i < $nTahun; $i++){
 				// $jumlah = $jumlah + $bayar_val[$i];
 			// }
-			$pbt_user = $_SESSION['nama_user'];
-			$pbt_ic = $_SESSION['noic'];
-			$pbt_iduser = $_SESSION['iduser'];
-			$id_pbt = $_SESSION['id_pbt'];
+			$pbt_user = $this->session->userdata('nama_user');
+			$pbt_ic = $this->session->userdata('noic');
+			$pbt_iduser = $this->session->userdata('iduser');
+			$id_pbt = $this->session->userdata('id_pbt');
 			$now = DATE("d-m-Y H:i:s",date_default_timezone_set("Asia/Kuala_Lumpur"));
 			$now2 = date("Y-m-d");
 			$now3 = date("d-m-Y");
@@ -1295,10 +1294,10 @@ public function kemaskini_bil(){
 			// for($i=0; $i < $nTahun; $i++){
 				// $jumlah = $jumlah + $bayar_val[$i];
 			// }
-			$pbt_user = $_SESSION['nama_user'];
-			$pbt_ic = $_SESSION['noic'];
-			$pbt_iduser = $_SESSION['iduser'];
-			$id_pbt = $_SESSION['id_pbt'];
+			$pbt_user = $this->session->userdata('nama_user');
+			$pbt_ic = $this->session->userdata('noic');
+			$pbt_iduser = $this->session->userdata('iduser');
+			$id_pbt = $this->session->userdata('id_pbt');
 			$now = DATE("d-m-Y H:i:s",date_default_timezone_set("Asia/Kuala_Lumpur"));
 			$now2 = date("Y-m-d");
 			$now3 = date("d-m-Y");
@@ -1433,7 +1432,7 @@ public function kemaskini_bil(){
 	// Laporan 
 	public function laporan_hotel(){
 		$data['nav'] = 4;
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$current_year = date("Y");
 		$year1 = $this->input->post('tahun', TRUE);
 		if(empty($year1)){
@@ -1477,7 +1476,7 @@ public function kemaskini_bil(){
 
 	public function senarai_enampuluh(){
 		$data['nav'] = 4;
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$current_year = date("Y");
 		$data['bulan'] = $this->Hotel_model->cbx_bulan();
 		$data['tahuns'] = $this->Hotel_model->cbx_tahun();		
@@ -1528,7 +1527,7 @@ public function kemaskini_bil(){
 	public function laporan_isytihar_hotel(){
 		$data['nav'] = 4;
 		if($this->input->post('btn_carian')){
-			$id_pbt = $_SESSION['id_pbt'];
+			$id_pbt = $this->session->userdata('id_pbt');
 			$tahun = $this->input->post('tahun', TRUE);
 			$data['tahun'] = $tahun;
 
@@ -1543,7 +1542,7 @@ public function kemaskini_bil(){
 	public function laporan_tunggakan_hotel(){
 		$data['nav'] = 4;
 		if($this->input->post('btn_carian')){
-			$id_pbt = $_SESSION['id_pbt'];
+			$id_pbt = $this->session->userdata('id_pbt');
 			$tahun = $this->input->post('tahun', TRUE);
 			$data['tahun'] = $tahun;
 			$data['items'] = $this->Bayaran_resit_model->laporan_tunggakan_hotel($id_pbt,$tahun);
@@ -1563,7 +1562,7 @@ public function kemaskini_bil(){
 		$this->pdf->SetFooterMargin(7);
 		
 		$num = 1;
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$current_year = date("Y");
 		$query['hotels'] = $this->Hotel_model->cbx_pengusaha_pbt($id_pbt,$tahun);
 
@@ -1606,7 +1605,7 @@ public function kemaskini_bil(){
 
 
 	public function export_excel_laporan_tunggakan($tahun){
-			$id_pbt = $_SESSION['id_pbt'];
+			$id_pbt = $this->session->userdata('id_pbt');
 			$query['tahun'] = $tahun;
 			$query['items'] = $this->Bayaran_resit_model->laporan_tunggakan_hotel($id_pbt,$tahun);
 			$this->load->view('pbt/laporan_tunggakan_hotel_excel', $query);
@@ -1622,7 +1621,7 @@ public function kemaskini_bil(){
 		$this->pdf->SetHeaderMargin(15);
 		$this->pdf->SetFooterMargin(20);
 		
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 			$query['tahun'] = $tahun;
 			$query['items'] = $this->Bayaran_resit_model->laporan_tunggakan_hotel($id_pbt,$tahun);
 			//$this->load->view('pbt/laporan_tunggakan_hotel_excel', $query);
@@ -1784,7 +1783,7 @@ public function kemaskini_bil(){
 	}
 
 	public function export_excel_view_senarai_hotel($id_pbt,$id_kunci_kn){
-			$id_pbt = $_SESSION['id_pbt'];
+			$id_pbt = $this->session->userdata('id_pbt');
 			$query['pbt'] = $this->Jabatan_model->detail_jabatan($id_pbt);
 			$query['kunci'] = $this->Kunci_kn_model->detail_senarai_kunci_pbt($id_pbt,$id_kunci_kn);
 		$this->load->view('pbt/excel_view_senarai_hotel', $query);
@@ -1793,7 +1792,7 @@ public function kemaskini_bil(){
 	public function laporan_bayaran_hotel(){
 		$data['nav'] = 4;
 		if($this->input->post('btn_carian')){
-			$id_pbt = $_SESSION['id_pbt'];
+			$id_pbt = $this->session->userdata('id_pbt');
 			$tahun = $this->input->post('tahun', TRUE);
 			$data['tahun'] = $tahun;
 			$data['items'] = $this->Bayaran_resit_model->laporan_bil_hotel_by_pbt($id_pbt,$tahun);
@@ -1803,7 +1802,7 @@ public function kemaskini_bil(){
 		$this->load->view('pbt/layout', $data);
 	}
 	public function export_pdf_laporan_bayaran($tahun){
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$items = $this->Bayaran_resit_model->laporan_bil_hotel_by_pbt($id_pbt,$tahun);
 		$query['items'] = $this->Bayaran_resit_model->laporan_bil_hotel_by_pbt($id_pbt,$tahun);
 		$query['tajuk'] = "Laporan Prestasi Bayaran Hotel Bagi Tahun";
@@ -1913,7 +1912,7 @@ public function kemaskini_bil(){
 		$this->pdf->Output('laporan_bayaran_hotel.pdf', 'I');
 	}
 public function export_pdf_laporan_isytihar($tahun){
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$items = $this->Bayaran_resit_model->laporan_isytihar_hotel_by_pbt($id_pbt,$tahun);
 		$query['items'] = $this->Bayaran_resit_model->laporan_isytihar_hotel_by_pbt($id_pbt,$tahun);
 		$query['tajuk'] = "Laporan Isytihar Bayaran Hotel Bagi Tahun";
@@ -2025,21 +2024,21 @@ public function export_pdf_laporan_isytihar($tahun){
 
 	public function export_excel_laporan_bayaran($tahun){
 		$data['tahun'] = $tahun;
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$data['tajuk'] = "Laporan Prestasi Bayaran Hotel Bagi Tahun";
 		$data['items'] = $this->Bayaran_resit_model->laporan_bil_hotel_by_pbt($id_pbt,$tahun);
 		$this->load->view('pbt/excel_laporan_bayaran_hotel', $data);
 	}
 	public function export_excel_laporan_isytihar($tahun){
 		$data['tahun'] = $tahun;
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$data['tajuk'] = "Laporan Isytihar Bayaran Hotel Bagi Tahun";
 		$data['items'] = $this->Bayaran_resit_model->laporan_isytihar_hotel_by_pbt($id_pbt,$tahun);
 		$this->load->view('pbt/excel_laporan_bayaran_hotel', $data);
 	}
 	
 	public function laporan_ringkasan(){
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$data['nav'] = 4;
 		$current_year = date("Y");
 		$month2 = date("m");
@@ -2071,7 +2070,7 @@ public function export_pdf_laporan_isytihar($tahun){
 	public function laporan_ringkasan_total(){
 		$data['nav'] = 4;
 		if($this->input->post('btn_carian')){
-			$id_pbt = $_SESSION['id_pbt'];
+			$id_pbt = $this->session->userdata('id_pbt');
 			$tahun = $this->input->post('tahun', TRUE);
 			$month1 = $this->input->post('bulan1', TRUE);
 			$month2 = $this->input->post('bulan2', TRUE);
@@ -2085,7 +2084,7 @@ public function export_pdf_laporan_isytihar($tahun){
 
 
 	public function export_pdf_laporan_ringkasan($tahun,$bulan1,$bulan2){
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$bils = $this->Bayaran_bulan_model->laporan_ringkas_bulan($bulan1,$bulan2,$tahun);
 		$pbts = $this->Bayaran_bulan_model->laporan_ringkas_pbt($bulan1,$bulan2,$tahun);
 		//$data['kns'] = $this->Kunci_kn_model->laporan_ringkas_kn_edit($month1,$month2,$current_year);
@@ -2236,7 +2235,7 @@ public function export_pdf_laporan_isytihar($tahun){
 		$this->pdf->Output('laporan_ringkasan.pdf', 'I');
 	}
 	public function export_excel_laporan_ringkasan($tahun,$bulan1,$bulan2){
-		$data['id_pbt'] = $_SESSION['id_pbt'];
+		$data['id_pbt'] = $this->session->userdata('id_pbt');
 		$data['bils'] = $this->Bayaran_bulan_model->laporan_ringkas_bulan($bulan1,$bulan2,$tahun);
 		$data['pbts'] = $this->Bayaran_bulan_model->laporan_ringkas_pbt($bulan1,$bulan2,$tahun);
 		$data['nama_bulan'] = $this->Bayaran_bulan_model->nama_bulan();
@@ -2305,6 +2304,87 @@ public function laporan_ringkasan_ukt(){
 		$data['bils'] = $this->Bayaran_bulan_model->laporan_ringkas_ukt($month1,$month2,$current_year);
 		$data['pbts'] = $this->Bayaran_bulan_model->laporan_ringkas_ukt1($month1,$month2,$current_year);
 		$data['kns'] = $this->Kunci_kn_model->laporan_ringkas_kn_edit_ukt($current_year);
+		$data['result'] = $this->Bayaran_resit_model->get_laporan_ringkasan_pbt_tahunan();
+		$id_jab = $this->session->userdata('id_pbt');
+		$data['resultK'] = $this->Jabatan_model->get_jabatan_by_id($id_jab);
+		$data['resultK1'] = $this->Jabatan_model->get_jabatan_by_id($id_jab);
+
+		$result1 = array();
+		foreach($data['result'] as $row){
+			foreach($data['resultK1'] as $rowK1){
+				$result1[$row->tahun][$rowK1->id] = $this->Bayaran_bulan_model->get_sum_bayaran_by_tahun_pbt($row->tahun, $rowK1->id);
+			}
+		}
+		$data['result1'] = $result1;
+
+		$resultK2 = array();
+		foreach($data['resultK'] as $rowK2){
+			$resultK2[$rowK2->id] = $this->Bayaran_bulan_model->get_sum_jumlah_by_pbt($rowK2->id);
+		}
+		$data['resultK2'] = $resultK2;
+		$data['result_kn'] = $this->Kunci_kn_model->get_kunci_kn_by_tahun();
+		$data['resultT'] = $this->Bayaran_resit_model->get_bayaran_resit_semasa();
+
+		$result1_v2 = array();
+		foreach($data['resultT'] as $rowT){
+			foreach($data['resultK1'] as $rowK1){
+				$tahun = date("Y", strtotime($rowT->tarikh_bayaran));
+				$result1_v2[$tahun][$rowK1->id] = $this->Bayaran_resit_model->get_sum_bayaran_by_tahun_pbt($tahun, $rowK1->id);
+			}
+		}
+		$data['result1_v2'] = $result1_v2;
+
+		$resultK2_v2 = array();
+		foreach($data['resultK'] as $rowK2){
+			$resultK2_v2[$rowK2->id] = $this->Bayaran_resit_model->get_sum_bayaran_by_pbt($rowK2->id);
+		}
+		$data['resultK2_v2'] = $resultK2_v2;
+
+		$resultK3 = array();
+		foreach($data['resultK'] as $rowK3){
+			$resultK3[$rowK3->id] = $this->Bayaran_bulan_model->get_sum_jumlah_by_pbt($rowK3->id);
+			$resultK3[$rowK3->id]->bayaran = $this->Bayaran_resit_model->get_sum_bayaran_by_pbt_2($rowK3->id)->bayaran;
+		}
+		$data['resultK3'] = $resultK3;
+
+		$resultK2_v3 = array();
+		foreach($data['resultK'] as $rowK2){
+			$resultK2_v3[$rowK2->id] = $this->Bayaran_resit_model->get_sum_bayaran_by_pbt_3($rowK2->id);
+		}
+		$data['resultK2_v3'] = $resultK2_v3;
+
+		$result1_v3 = array();
+		foreach($data['result'] as $row){
+			foreach($data['resultK1'] as $rowK1){
+				$result1_v3[$row->tahun][$rowK1->id] = $this->Bayaran_resit_model->get_sum_bayaran_by_tahun_pbt_3($row->tahun, $rowK1->id);
+			}
+		}
+		$data['result1_v3'] = $result1_v3;
+		$data['result_kn_by_tahun'] = $this->Kunci_kn_model->get_kunci_kn_by_tahun();
+		$data['resultT_v2'] = $this->Kunci_kn_model->get_kunci_kn_group_by_tahun();
+
+		$result1_v4 = array();
+		foreach($data['resultT_v2'] as $rowT){
+			foreach($data['resultK1'] as $rowK1){
+				$tahun = date("Y", strtotime($rowT->tarikh_bayar));
+				$result1_v4[$tahun][$rowK1->id] = $this->Kn_bayaran_model->get_sum_jumlah_by_tahun_pbt($tahun, $rowK1->id);
+			}
+		}
+		$data['result1_v4'] = $result1_v4;
+
+		$resultK2_v4 = array();
+		foreach($data['resultK'] as $rowK2){
+			$resultK2_v4[$rowK2->id] = $this->Kn_bayaran_model->get_sum_jumlah_by_pbt($rowK2->id);
+		}
+		$data['resultK2_v4'] = $resultK2_v4;
+
+		$result1_v5 = array();
+		foreach($data['result'] as $row){
+			foreach($data['resultK1'] as $rowK1){
+				$result1_v5[$row->tahun][$rowK1->id] = $this->Bayaran_bulan_model->get_sum_jumlah_by_tahun_pbt_2($row->tahun, $rowK1->id);
+			}
+		}
+		$data['result1_v5'] = $result1_v5;
 		///$data['kns'] = $this->Kunci_kn_model->laporan_ringkas_kn_edit_ukt($month1,$month2,$current_year);
 		$data['viewpost'] = "pbt/laporan_ringkasan_pbt";
 		$this->load->view('pbt/layout', $data);
@@ -2444,7 +2524,7 @@ public function kemaskini_byr($id_bayar){
 		$id_hotel = $this->input->post('id_hotel');
 		$id = $this->input->post('b_id');
 		$status_bayaran = $this->input->post('status_bayaran');
-		$id_user = $_SESSION['noic'];
+		$id_user = $this->session->userdata('noic');
 		
 	
 		
@@ -2531,7 +2611,7 @@ public function add_byr_null(){
 		$tahun = $this->input->post('tahun');
 		$id_hotel = $this->input->post('id_hotel');
 		$file_nama = $upload_data['file_name'];
-		$id_user = $_SESSION['noic'];
+		$id_user = $this->session->userdata('noic');
 		
 		if (!$this->upload->do_upload()){
 				$file_nama = $this->input->post('no_upload', TRUE);
@@ -2571,7 +2651,7 @@ public function add_byr_null(){
                // $_SESSION['total'] = $this->Hotel_model->count_posts();
             }
 
-            $id_pbt = $_SESSION['id_pbt'];
+            $id_pbt = $this->session->userdata('id_pbt');
 		    $year = $this->input->post('tahun');
             $nama_hotel = $this->input->post('nama_hotel');
 

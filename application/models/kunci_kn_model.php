@@ -56,8 +56,8 @@ class Kunci_kn_model extends CI_Model {
 		$this->db->from('kunci_kn');
 		$this->db->join('jabatan','jabatan.id = kunci_kn.id_pbt');
 		$this->db->join('kn_bayaran','kn_bayaran.id_kunci_kn = kunci_kn.id', 'left');
-		if(isset($_SESSION['id_pbt'])){
-			$id_pbt = $_SESSION['id_pbt'];
+		if($this->session->userdata('id_pbt')){
+			$id_pbt = $this->session->userdata('id_pbt');
 			$this->db->where('kunci_kn.id_pbt', $id_pbt);
 		}
 	    $query = $this->db->get();
@@ -71,8 +71,8 @@ class Kunci_kn_model extends CI_Model {
 		$this->db->from('kunci_kn');
 		$this->db->join('jabatan','jabatan.id = kunci_kn.id_pbt');
 		$this->db->join('kn_bayaran','kn_bayaran.id_kunci_kn = kunci_kn.id', 'left');
-		if(isset($_SESSION['id_pbt'])){
-			$id_pbt = $_SESSION['id_pbt'];
+		if($this->session->userdata('id_pbt')){
+			$id_pbt = $this->session->userdata('id_pbt');
 			$this->db->where('kunci_kn.id_pbt', $id_pbt);
 		}
 		$this->db->order_by("kunci_kn.id", "desc"); 
@@ -89,12 +89,12 @@ function count_pembayaran_kn(){
 		
 		$this->db->order_by("kunci_kn.id", "desc"); 
 
-		if(!empty($_SESSION['pbt'])){
-			$this->db->like('jabatan.id', $_SESSION['pbt']);
+		if(!empty($this->session->userdata('pbt'))){
+			$this->db->like('jabatan.id', $this->session->userdata('pbt'));
 		}
 
-		if(!empty($_SESSION['tahun'])){
-			$this->db->like('year(kunci_kn.tarikh_bayar)',$_SESSION['tahun']);
+		if(!empty($this->session->userdata('tahun'))){
+			$this->db->like('year(kunci_kn.tarikh_bayar)',$this->session->userdata('tahun'));
 		}
 
 	    	$query = $this->db->get();
@@ -107,8 +107,8 @@ function count_pembayaran_kn(){
 		$this->db->from('hotels');
 		$this->db->join('status','status.id_status = hotels.status_hotel');
 		$this->db->join('jabatan','jabatan.id = hotels.id_pbt');
-		if(!empty($_SESSION['pbt'])){
-			$this->db->where('jabatan.id', $_SESSION['pbt']);
+		if(!empty($this->session->userdata('pbt'))){
+			$this->db->where('jabatan.id', $this->session->userdata('pbt'));
 		}
 		$this->db->where('hotels.status_hotel <>', 3);
 	   	$query = $this->db->get();
@@ -129,13 +129,13 @@ function count_pembayaran_kn(){
 		$this->db->join('kn_bayaran','kn_bayaran.id_kunci_kn = kunci_kn.id', 'left');
 		
 		$this->db->order_by("kunci_kn.id", "desc"); 
-		if(!empty($_SESSION['pbt'])){
-	    	$this->db->like('jabatan.id', $_SESSION['pbt']);
+		if(!empty($this->session->userdata('pbt'))){
+		$this->db->like('jabatan.id', $this->session->userdata('pbt'));
 		}
 
-		if(!empty($_SESSION['tahun'])){
+		if(!empty($this->session->userdata('tahun'))){
 	 
-		$this->db->like('year(kunci_kn.tarikh_bayar)',$_SESSION['tahun']);
+		$this->db->like('year(kunci_kn.tarikh_bayar)',$this->session->userdata('tahun'));
 		}
 		
 		$this->db->limit( $limit, $offset );
@@ -237,11 +237,11 @@ function count_pembayaran_kn(){
 		$this->db->join('kategori_hotel','kategori_hotel.id_kat = hotels.kat_hotel','left');
 		$this->db->where('hotels.status_hotel <>', 3);
 		$this->db->order_by("hotels.nama_hotel", "asc");
-		if(!empty($_SESSION['pbt'])){
-	    	$this->db->like('jabatan.id', $_SESSION['pbt']);
+		if(!empty($this->session->userdata('pbt'))){
+		$this->db->like('jabatan.id', $this->session->userdata('pbt'));
 		}
-		if(!empty($_SESSION['status_hotel'])){
-	   	 $this->db->like('status.id_status', $_SESSION['status_hotel']);
+		if(!empty($this->session->userdata('status_hotel'))){
+		 $this->db->like('status.id_status', $this->session->userdata('status_hotel'));
 		}
 		 
 		//$this->db->limit( $limit, $offset );
@@ -300,7 +300,7 @@ function count_pembayaran_kn(){
 	}
 	
 	function list_resit_kn($tahun){
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$this->db->select('sum(kn_bayaran.jumlah) as bayaran,kunci_kn.no_resit_kn,kunci_kn.tarikh_bayar,kn_bayaran.bulan');
 		$this->db->from('kunci_kn');
 		$this->db->join('kn_bayaran','kn_bayaran.id_kunci_kn = kunci_kn.id', 'left');
@@ -412,25 +412,25 @@ function count_pembayaran_kn(){
 	}
 
 	public function check_search($limit = NULL, $offset = NULL){	
-		 unset($_SESSION['pbt']);
-	    unset($_SESSION['tahun']);
+		$this->session->unset_userdata('pbt');
+		$this->session->unset_userdata('tahun');
 
 		$pbt = $this->input->post('pbt', true );
-	$tahun = $this->input->post('tahun', true );
+		$tahun = $this->input->post('tahun', true );
 	
 		if(!empty($pbt)){
-			$_SESSION['pbt'] = $pbt;
+			$this->session->set_userdata('pbt', $pbt);
 		}
 
 		if(!empty($tahun)){
-			$_SESSION['tahun'] = $tahun;
+			$this->session->set_userdata('tahun', $tahun);
 		}
 
 	}
 
 	public function check_search_hotel($limit = NULL, $offset = NULL){	
-		 unset($_SESSION['pbt']);
-		unset($_SESSION['status_hotel']);
+		$this->session->unset_userdata('pbt');
+		$this->session->unset_userdata('status_hotel');
 
 
 
@@ -439,15 +439,31 @@ function count_pembayaran_kn(){
 		$status_hotel = $this->input->post('status_hotel', true );
 		
 		if(!empty($pbt)){
-			$_SESSION['pbt'] = $pbt;
+			$this->session->set_userdata('pbt', $pbt);
 		}
 
 		if(!empty($status_hotel)){
-			$_SESSION['status_hotel'] = $status_hotel;
+			$this->session->set_userdata('status_hotel', $status_hotel);
 		}
 
 		
 	}
-	
-	
+
+	function get_kunci_kn_by_tahun(){
+		$this->db->select('*');
+		$this->db->from('kunci_kn');
+		$this->db->join('kn_bayaran', 'kn_bayaran.id_kunci_kn = kunci_kn.id');
+		$this->db->group_by('kn_bayaran.tahun');
+		$this->db->order_by('kn_bayaran.tahun');
+		$query = $this->db->get();
+		return $query->result();
+	}
+
+	function get_kunci_kn_group_by_tahun(){
+		$this->db->select('*');
+		$this->db->from('kunci_kn');
+		$this->db->group_by('year(tarikh_bayar)');
+		$query = $this->db->get();
+		return $query->result();
+	}
 }

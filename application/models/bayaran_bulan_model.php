@@ -709,7 +709,51 @@ function laporan_jumlah_kunjungan($id_pbt,$tarikh_dari,$tarikh_hingga){
         return $query->result();
 	}
 
+	function get_sum_bayaran_by_tahun_pbt($tahun, $id_pbt){
+		$this->db->select_sum('bayaran_bulan.jumlah');
+		$this->db->from('bayaran_bulan');
+		$this->db->join('hotels', 'hotels.id=bayaran_bulan.id_hotel');
+		$this->db->where('bayaran_bulan.tahun', $tahun);
+		$this->db->where('hotels.id_pbt', $id_pbt);
+		$this->db->where('bayaran_bulan.status_bayaran <>', 2);
+		$this->db->where('hotels.status_hotel <>', 3);
+		$this->db->limit(1);
+		$query = $this->db->get();
+		if( $query->num_rows() > 0 ) {
+			return $query->row();
+		} else {
+			return false;
+		}
+	}
 
+	function get_sum_jumlah_by_pbt($id_pbt){
+		$this->db->select_sum('jumlah');
+		$this->db->from('hotels');
+		$this->db->join('bayaran_bulan', 'hotels.id=bayaran_bulan.id_hotel');
+		$this->db->where('hotels.status_hotel <>', 3);
+		$this->db->where('hotels.id_pbt', $id_pbt);
+		$this->db->where('bayaran_bulan.status_bayaran <>', 2);
+		$query = $this->db->get();
+		if( $query->num_rows() > 0 ) {
+			return $query->row();
+		} else {
+			return false;
+		}
+	}
 
-
+	function get_sum_jumlah_by_tahun_pbt_2($tahun, $id_pbt){
+		$this->db->select_sum('bayaran_bulan.jumlah');
+		$this->db->from('bayaran_bulan');
+		$this->db->join('hotels', 'hotels.id=bayaran_bulan.id_hotel');
+		$this->db->where('bayaran_bulan.tahun', $tahun);
+		$this->db->where('hotels.id_pbt', $id_pbt);
+		$this->db->where('bayaran_bulan.status_bayaran <>', 2);
+		$this->db->limit(1);
+		$query = $this->db->get();
+		if( $query->num_rows() > 0 ) {
+			return $query->row();
+		} else {
+			return false;
+		}
+	}
 }	

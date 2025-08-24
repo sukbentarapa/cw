@@ -408,5 +408,113 @@ function cnt_row_resit($bulan,$tahun,$id_hotel){
         return $query->result();
 	}
 
-	
+	function get_laporan_ringkasan_pbt_tahunan(){
+		$this->db->select('*');
+		$this->db->from('bayaran_resit');
+		$this->db->join('bayaran_bulan', 'bayaran_resit.id_bayaran_bulan=bayaran_bulan.id');
+		$this->db->group_by('bayaran_bulan.tahun');
+		$this->db->order_by('bayaran_bulan.tahun');
+		$query = $this->db->get();
+		return $query->result();
+	}
+
+	function get_bayaran_resit_semasa(){
+		$this->db->select('*');
+		$this->db->from('bayaran_resit');
+		$this->db->where('status_bayaran', 'semasa');
+		$this->db->group_by('year(tarikh_bayaran)');
+		$query = $this->db->get();
+		return $query->result();
+	}
+
+	function get_sum_bayaran_by_tahun_pbt($tahun, $id_pbt){
+		$this->db->select_sum('bayaran');
+		$this->db->from('bayaran_resit');
+		$this->db->where('YEAR(bayaran_resit.tarikh_bayaran)', $tahun);
+		$this->db->where('bayaran_resit.id_pbt', $id_pbt);
+		$this->db->where('bayaran_resit.status_resit <>', '2');
+		$this->db->where('bayaran_resit.status_resit <>', '3');
+		$query = $this->db->get();
+		if( $query->num_rows() > 0 ) {
+			return $query->row();
+		} else {
+			return false;
+		}
+	}
+
+	function get_sum_bayaran_by_pbt($id_pbt){
+		$this->db->select_sum('bayaran');
+		$this->db->from('bayaran_resit');
+		$this->db->join('bayaran_bulan', 'bayaran_resit.id_bayaran_bulan=bayaran_bulan.id');
+		$this->db->where('bayaran_resit.id_pbt', $id_pbt);
+		$this->db->where('bayaran_resit.status_resit <>', '2');
+		$this->db->where('bayaran_resit.status_resit <>', '3');
+		$query = $this->db->get();
+		if( $query->num_rows() > 0 ) {
+			return $query->row();
+		} else {
+			return false;
+		}
+	}
+
+	function get_sum_bayaran_by_pbt_2($id_pbt){
+		$this->db->select_sum('bayaran');
+		$this->db->from('bayaran_resit');
+		$this->db->join('bayaran_bulan', 'bayaran_resit.id_bayaran_bulan=bayaran_bulan.id');
+		$this->db->where('bayaran_resit.id_pbt', $id_pbt);
+		$this->db->where('bayaran_resit.status_resit <>', 2);
+		$query = $this->db->get();
+		if( $query->num_rows() > 0 ) {
+			return $query->row();
+		} else {
+			return false;
+		}
+	}
+
+	function get_laporan_ringkasan_ukt_tahunan(){
+		$this->db->select('*');
+		$this->db->from('bayaran_resit');
+		$this->db->join('bayaran_bulan', 'bayaran_resit.id_bayaran_bulan=bayaran_bulan.id');
+		$this->db->where('bayaran_resit.status_resit <>', 2);
+		$this->db->group_by('bayaran_bulan.tahun');
+		$this->db->order_by('bayaran_bulan.tahun');
+		$query = $this->db->get();
+		return $query->result();
+	}
+
+	function get_sum_bayaran_by_tahun_pbt_3($tahun, $id_pbt){
+		$this->db->select_sum('bayaran');
+		$this->db->from('bayaran_resit');
+		$this->db->join('bayaran_bulan', 'bayaran_resit.id_bayaran_bulan=bayaran_bulan.id');
+		$this->db->join('hotels', 'bayaran_bulan.id_hotel=hotels.id', 'left');
+		$this->db->where('bayaran_bulan.tahun', $tahun);
+		$this->db->where('bayaran_resit.id_pbt', $id_pbt);
+		$this->db->where('bayaran_resit.status_resit <>', 2);
+		$this->db->where('bayaran_bulan.status_bayaran <>', 2);
+		$this->db->where('hotels.status_hotel <>', 3);
+		$query = $this->db->get();
+		if( $query->num_rows() > 0 ) {
+			return $query->row();
+		} else {
+			return false;
+		}
+	}
+
+	function get_sum_bayaran_by_pbt_3($id_pbt){
+		$this->db->select_sum('bayaran');
+		$this->db->from('bayaran_resit');
+		$this->db->join('bayaran_bulan', 'bayaran_resit.id_bayaran_bulan=bayaran_bulan.id');
+		$this->db->join('hotels', 'bayaran_bulan.id_hotel=hotels.id', 'left');
+		$this->db->where('bayaran_resit.id_pbt', $id_pbt);
+		$this->db->where('bayaran_resit.status_resit <>', 2);
+		$this->db->where('bayaran_resit.status_resit <>', 3);
+		$this->db->where('bayaran_bulan.status_bayaran <>', 2);
+		$this->db->where('hotels.status_hotel <>', 3);
+		$query = $this->db->get();
+		if( $query->num_rows() > 0 ) {
+			return $query->row();
+		} else {
+			return false;
+		}
+	}
 }

@@ -323,21 +323,13 @@ ul.sub-level li {
 
 <input type="button" onclick="tableToExcel('testTable', 'sheet1')" value="Export to Excel">
 <?php
-$result = mysql_query("SELECT * from bayaran_resit
-
-join bayaran_bulan on bayaran_resit.id_bayaran_bulan=bayaran_bulan.id
-
-group by bayaran_bulan.tahun order by bayaran_bulan.tahun");
-
 $n=1;
-$id_jab = $_SESSION['id_pbt'];
+$id_jab = $this->session->userdata('id_pbt');
 
 
 $totalKeseluruhan = 0;
 
 $totalKeseluruhan_60 =0;
-
-$resultK = mysql_query("SELECT id,nama_singkat from jabatan where kat_jabatan=1 and id = $id_jab order by rank asc;");
 
 if(!isset($_POST['Submit'])){
 
@@ -349,27 +341,26 @@ echo "<tr>";
 echo "<th bgcolor='#99FF33' width=50>".'BIL'."</th>";
 echo "<th bgcolor='#99FF33' width=350>". 'TAHUN' ."</th>";
 
-while($rowK = mysql_fetch_array($resultK))
+foreach($resultK as $rowK)
 
   {
 
-echo "<th bgcolor='#99FF33' width=250>". $rowK['nama_singkat'] ."</th>";}
+echo "<th bgcolor='#99FF33' width=250>". $rowK->nama_singkat ."</th>";}
 echo "</tr>";
 
-while($row = mysql_fetch_array($result))
+foreach($result as $row)
   {
-$resultK1 = mysql_query("SELECT id from jabatan where kat_jabatan=1 and id = $id_jab order by rank asc ;");	  
 echo "<tr bgcolor=#FFFFFF onMouseOver=this.bgColor='#ECE5B6'; onMouseOut=this.bgColor='#FFFFFF';>";
 
 echo "<td align='center'>" . $n++ . "&nbsp;</td>";
 
-echo "<td>&nbsp;&nbsp;Jumlah Isytihar Tahun " . $row['tahun'] . "&nbsp;</td>";
+echo "<td>&nbsp;&nbsp;Jumlah Isytihar Tahun " . $row->tahun . "&nbsp;</td>";
 
 $jumlah=0;
 
 
 
-while($rowK1 = mysql_fetch_array($resultK1))
+foreach($resultK1 as $rowK1)
 
 
 
@@ -381,16 +372,11 @@ while($rowK1 = mysql_fetch_array($resultK1))
 
 	  $id_pbt = $rowK1['id'];
 
-	  $result1 = mysql_query("select sum(bayaran_bulan.jumlah) from bayaran_bulan
-	  join hotels on hotels.id=bayaran_bulan.id_hotel where bayaran_bulan.tahun=$tahun and hotels.id_pbt=$id_pbt
-	  and bayaran_bulan.status_bayaran <> 2 and hotels.status_hotel <>'3' limit 1
-	  ");
+	  $row1 = $result1[$tahun][$id_pbt];
 
 
 
-	  $row1 = mysql_fetch_array($result1 );
-
-	  $num_rows = $row1[0];
+	  $num_rows = ($row1) ? $row1->jumlah : 0;
 
 
 
@@ -405,31 +391,20 @@ echo "<tr bgcolor=#FFFFFF onMouseOver=this.bgColor='#F5A9A9'; onMouseOut=this.bg
 
 echo "<td align='right' colspan='2' bgcolor='#99FF33'>&nbsp;<strong>Jumlah Kutipan Terkumpul</strong>&nbsp;&nbsp;&nbsp;</td>";
 
-$resultK2 = mysql_query("select * from jabatan where kat_jabatan=1 and id = $id_jab ;");
-
-while($rowK2 = mysql_fetch_array($resultK2))
+foreach($resultK as $rowK2)
 
   {
 
 
 
-	  $id_pbt=$rowK2['id'];
+	  $id_pbt=$rowK2->id;
 
 
-	  $result2 = mysql_query("select sum(jumlah) from hotels
-join bayaran_bulan on hotels.id=bayaran_bulan.id_hotel
-where hotels.status_hotel <> 3
-and hotels.id_pbt = $id_pbt
-and bayaran_bulan.status_bayaran <> 2
-");
+	  $row2 = $resultK2[$id_pbt];
 
 
 
-	  $row2 = mysql_fetch_array($result2);
-
-
-
-	  $num_rows = $row2[0];
+	  $num_rows = ($row2) ? $row2->jumlah : 0;
 
 	  $total_60 = $num_rows *60/100;
 
@@ -455,15 +430,6 @@ echo "<tr bgcolor=#FFFFFF onMouseOver=this.bgColor='#F5A9A9'; onMouseOut=this.bg
 
 //");
 
-$result = mysql_query("SELECT * from kunci_kn 
-
-join kn_bayaran on kn_bayaran.id_kunci_kn = kunci_kn.id 
-
-group by kn_bayaran.tahun
-
-order by kn_bayaran.tahun
-
-");
 
 			
 
@@ -493,13 +459,10 @@ while($rowK = mysql_fetch_array($resultK))
 
   {
 
-echo "<th bgcolor='#99FF33'>". $rowK['nama_singkat'] ."</th>";}
+echo "<th bgcolor='#99FF33'>". $rowK->nama_singkat ."</th>";}
 echo "</tr>";
 
-$resultT = mysql_query("SELECT * from bayaran_resit 
-where status_bayaran = 'semasa'
-group by year(tarikh_bayaran)");
-while($rowT = mysql_fetch_array($resultT))
+foreach($resultT as $rowT)
   {
 
 
@@ -549,16 +512,9 @@ while($rowK1 = mysql_fetch_array($resultK1))
 
 		//result keluarkan bayaran
 
-	  	$result1 = mysql_query("select sum(bayaran) from bayaran_resit 
-	  	where YEAR(bayaran_resit.tarikh_bayaran)=$tahun and bayaran_resit.id_pbt=$id_pbt and bayaran_resit.status_resit <> '2'
-		and bayaran_resit.status_resit <> '3'
-	  	");
+		$row1 = $result1_v2[$tahun][$id_pbt];
 
-
-
-	  	$row1 = mysql_fetch_array($result1 );
-
-	  	$num_rows = $row1[0];
+		$num_rows = ($row1) ? $row1->bayaran : 0;
 
 	  	$jumlah = $jumlah + $num_rows;
 
@@ -576,23 +532,15 @@ echo "<tr bgcolor=#FFFFFF onMouseOver=this.bgColor='#F5A9A9'; onMouseOut=this.bg
 
 echo "<td align='right' colspan='2'>&nbsp;<strong>Jumlah Bayaran Keseluruhan</strong>&nbsp;&nbsp;&nbsp;</td>";
 
-$resultK2 = mysql_query("select * from jabatan where kat_jabatan=1 and id = $id_jab ;");
-
-while($rowK2 = mysql_fetch_array($resultK2))
+foreach($resultK as $rowK2)
 
   {
 
-	  $id_pbt=$rowK2['id'];
+	  $id_pbt=$rowK2->id;
 
-	  $result2 = mysql_query("select sum(bayaran) from bayaran_resit
-	  join bayaran_bulan on bayaran_resit.id_bayaran_bulan=bayaran_bulan.id
-	  where bayaran_resit.id_pbt=$id_pbt and bayaran_resit.status_resit <> '2'
-	  and bayaran_resit.status_resit <> '3'
-		");
+	  $row2 = $resultK2_v2[$id_pbt];
 
-	  $row2 = mysql_fetch_array($result2);
-
-	  $num_rows = $row2[0];
+	  $num_rows = ($row2) ? $row2->bayaran : 0;
 
 	  $total_60 = $num_rows *60/100;
 
@@ -605,50 +553,24 @@ echo "<tr bgcolor=#FFFFFF onMouseOver=this.bgColor='#F5A9A9'; onMouseOut=this.bg
 
 echo "<td align='right' colspan='2' bgcolor='#99FF33'>&nbsp;<strong>Jumlah Tunggakan Hotel Kepada PBT</strong>&nbsp;&nbsp;&nbsp;</td>";
 
-$resultK3 = mysql_query("select * from jabatan where kat_jabatan=1 and id = $id_jab ;");
-
-while($rowK3 = mysql_fetch_array($resultK3))
+foreach($resultK as $rowK3)
 
   {
 
 
 
-	  $id_pbt=$rowK3['id'];
+	  $id_pbt=$rowK3->id;
 
 
 
-	  $result3 = mysql_query("select sum(jumlah) from hotels
-join bayaran_bulan on hotels.id=bayaran_bulan.id_hotel
-where hotels.status_hotel <> 3
-and hotels.id_pbt = $id_pbt
-and bayaran_bulan.status_bayaran <> 2
-");
-
-
-
-
-	  $row3 = mysql_fetch_array($result3);
+	  $row3 = $resultK3[$id_pbt];
+	  $row4 = $resultK3[$id_pbt];
 
 	  
 
-	  
+	  $num_rows4 = ($row4) ? $row4->bayaran : 0;
 
-	  
-
-	  $result4 = mysql_query("select sum(bayaran) from bayaran_resit
-	  join bayaran_bulan on bayaran_resit.id_bayaran_bulan=bayaran_bulan.id
-	  where bayaran_resit.id_pbt=$id_pbt and bayaran_resit.status_resit <> 2
-		");
-
-
-
-	  $row4 = mysql_fetch_array($result4);
-
-	  
-
-	  $num_rows4 = $row4[0];
-
-	  $num_rows3 = $row3[0];
+	  $num_rows3 = ($row3) ? $row3->jumlah : 0;
 
 	$tungggakan = $num_rows3 - $num_rows4;
 

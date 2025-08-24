@@ -306,7 +306,7 @@
 			<td>
 				<center>
 				<div style="font-size:10px;">
-					Bil ini dijana oleh <?php echo $_SESSION['nama_user']; ?> melalui Sistem Caj Warisan Negeri Melaka
+					Bil ini dijana oleh <?php echo $this->session->userdata('nama_user'); ?> melalui Sistem Caj Warisan Negeri Melaka
 				</div>
 				</center>
 			</td>

@@ -11,8 +11,7 @@ class Main extends CI_Controller {
 	}
 	
 	public function index(){
-		session_start();
-        session_destroy();
+		$this->session->sess_destroy();
 		$data['nav'] = 1;
 		$data['viewpost'] = "main/main_page1";
 		$this->load->view('main/layout1', $data);
@@ -27,23 +26,25 @@ class Main extends CI_Controller {
 		$this->form_validation->set_rules('katalaluan','katalaluan', 'trim|required', 'xss_clean');
 		if($this->form_validation->run() == FALSE){
 		}else{
-			$no_lesen = mysql_real_escape_string($this->input->post('no_lesen', TRUE));
-			$katalaluan = mysql_real_escape_string($this->input->post('katalaluan', TRUE));
+			$no_lesen = $this->db->escape_str($this->input->post('no_lesen', TRUE));
+			$katalaluan = $this->db->escape_str($this->input->post('katalaluan', TRUE));
 			$katalaluan = sha1($katalaluan);
 			if($this->Login_model->login_user_lesen($no_lesen) == FALSE){
 				$data['message'] = '<div class="alert alert-error">No lesen tiada dalam rekod</div>';
 			}else if($this->Login_model->login_user($no_lesen,$katalaluan) == FALSE){
 				$data['message'] = '<div class="alert alert-error">Sila pastikan no lesen dan katalaluan tepat</div>';
 			}else{
-				session_start();
 				$result = $this->Login_model->login_user($no_lesen,$katalaluan);
-				$_SESSION['nolesen'] = $no_lesen;
-				$_SESSION['nama_hotel'] = $result->nama_hotel;
-				$_SESSION['nama_user'] = $result->nama_pemegang;
-				$_SESSION['iduser'] = $result->id;
-				$_SESSION['psw_change'] = $result->psw_change; 
-				$_SESSION['id_pbt_user'] = $result->id_pbt;
-				$_SESSION['jenis'] = 'w4r1s4n';
+				$session_data = array(
+					'nolesen' => $no_lesen,
+					'nama_hotel' => $result->nama_hotel,
+					'nama_user' => $result->nama_pemegang,
+					'iduser' => $result->id,
+					'psw_change' => $result->psw_change,
+					'id_pbt_user' => $result->id_pbt,
+					'jenis' => 'w4r1s4n'
+				);
+				$this->session->set_userdata($session_data);
 				redirect('hotel');
 			}
 		}
@@ -211,22 +212,24 @@ class Main extends CI_Controller {
 		$this->form_validation->set_rules('katalaluan','katalaluan', 'trim|required', 'xss_clean');
 		if($this->form_validation->run() == FALSE){
 		}else{
-			$no_ic = mysql_real_escape_string($this->input->post('no_ic', TRUE));
-			$katalaluan = mysql_real_escape_string($this->input->post('katalaluan', TRUE));
+			$no_ic = $this->db->escape_str($this->input->post('no_ic', TRUE));
+			$katalaluan = $this->db->escape_str($this->input->post('katalaluan', TRUE));
 			$katalaluan = sha1($katalaluan);
 			if($this->Login_model->login_pbt_ic($no_ic) == FALSE){
 				$data['message'] = '<div class="alert alert-error">No kad pengenalan tiada dalam rekod</div>';
 			}else if($this->Login_model->login_pbt($no_ic,$katalaluan) == FALSE){
 				$data['message'] = '<div class="alert alert-error">Sila pastikan no ic dan katalaluan tepat</div>';
 			}else{
-				session_start();
 				$result = $this->Login_model->login_pbt($no_ic,$katalaluan);
-				$_SESSION['nama_user'] = $result->nama;
-				$_SESSION['noic'] = $no_ic;
-				$_SESSION['iduser'] = $result->id;
-				$_SESSION['id_pbt'] = $result->id_jabatan;
-				$_SESSION['nama_jabatan'] = $result->nama_jabatan;
-				$_SESSION['jenis'] = 'w4r1s4n';
+				$session_data = array(
+					'nama_user' => $result->nama,
+					'noic' => $no_ic,
+					'iduser' => $result->id,
+					'id_pbt' => $result->id_jabatan,
+					'nama_jabatan' => $result->nama_jabatan,
+					'jenis' => 'w4r1s4n'
+				);
+				$this->session->set_userdata($session_data);
 				redirect('pbt');
 			}
 		}
@@ -246,21 +249,23 @@ class Main extends CI_Controller {
 		$this->form_validation->set_rules('katalaluan','katalaluan', 'trim|required', 'xss_clean');
 		if($this->form_validation->run() == FALSE){
 		}else{
-			$no_ic = mysql_real_escape_string($this->input->post('no_ic', TRUE));
-			$katalaluan = mysql_real_escape_string($this->input->post('katalaluan', TRUE));
+			$no_ic = $this->db->escape_str($this->input->post('no_ic', TRUE));
+			$katalaluan = $this->db->escape_str($this->input->post('katalaluan', TRUE));
 			$katalaluan = sha1($katalaluan);
 			if($this->Login_model->login_ukt_ic($no_ic) == FALSE){
 				$data['message'] = '<div class="alert alert-error">No kad pengenalan tiada dalam rekod</div>';
 			}else if($this->Login_model->login_ukt($no_ic,$katalaluan) == FALSE){
 				$data['message'] = '<div class="alert alert-error">Sila pastikan no ic dan katalaluan tepat</div>';
 			}else{
-				session_start();
 				$result = $this->Login_model->login_ukt($no_ic,$katalaluan);
-				$_SESSION['noic'] = $no_ic;
-				$_SESSION['iduser'] = $result->id;
-				$_SESSION['nama_user'] = $result->nama;
-				$_SESSION['id_jabatan'] = $result->id_jabatan;
-				$_SESSION['jenis'] = 'w4r1s4n';
+				$session_data = array(
+					'noic' => $no_ic,
+					'iduser' => $result->id,
+					'nama_user' => $result->nama,
+					'id_jabatan' => $result->id_jabatan,
+					'jenis' => 'w4r1s4n'
+				);
+				$this->session->set_userdata($session_data);
 				redirect('ukt');
 			}
 		}
@@ -272,8 +277,7 @@ class Main extends CI_Controller {
 	}
 	
 	public function logout(){
-		session_start();
-        session_destroy();
+		$this->session->sess_destroy();
 		redirect('main');
 	}
 	

@@ -1,6 +1,6 @@
 <div class="span10 offset1" style="background-color:#FFF;padding-bottom:24px;padding-top:21px;border:3px solid #155072;">
 	<center>
-	<h3>Selamat Datang Pengusaha <?php echo $_SESSION['nama_hotel']; ?>
+	<h3>Selamat Datang Pengusaha <?php echo $this->session->userdata('nama_hotel'); ?>
 	</h3>
 	<table>
 			<tr>
@@ -17,7 +17,7 @@
 </div>
 <script type="text/javascript">
 $(document).ready(function(){
-	var change = <?php echo $_SESSION['psw_change']; ?>;
+	var change = <?php echo $this->session->userdata('psw_change'); ?>;
 	// alert(change);
 	if(change == 1){
 		// $('#amaran').dialog('open');

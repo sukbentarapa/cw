@@ -11,8 +11,7 @@ class Utama extends CI_Controller {
 	}
 	
 	public function index(){
-		session_start();
-        session_destroy();
+		$this->session->sess_destroy();
 		$data['nav'] = 1;
 		$data['viewpost'] = "main/main_page";
 		$this->load->view('main/layout', $data);

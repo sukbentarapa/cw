@@ -24,14 +24,13 @@ class Cron extends CI_Controller {
 	}
 
     function check_session(){
-		session_start();
-		if(!isset($_SESSION['jenis'])){
+		if(!$this->session->userdata('jenis')){
 		   redirect('main');
 		}else{
-			if($_SESSION['jenis'] != 'w4r1s4n'){
+			if($this->session->userdata('jenis') != 'w4r1s4n'){
 				redirect('main');
 			}
-			if(!isset($_SESSION['id_pbt'])){
+			if(!$this->session->userdata('id_pbt')){
 				redirect('main');
 			}
 		}
@@ -47,7 +46,7 @@ class Cron extends CI_Controller {
         $now = DATE("d-m-Y H:i:s",date_default_timezone_set("Asia/Kuala_Lumpur"));
 		$now2 = date("Y-m-d");
         $now3 = date("Y-m-d H-i-s");
-        $id_pbt = $_SESSION['id_pbt'];
+        $id_pbt = $this->session->userdata('id_pbt');
        //echo $now2;
         $takwin = $this->Cron_model->takwin_now($now2);
         $t_date=$takwin->tarikh_hotel;
@@ -227,7 +226,7 @@ class Cron extends CI_Controller {
         $now = DATE("d-m-Y H:i:s",date_default_timezone_set("Asia/Kuala_Lumpur"));
 		$now2 = date("Y-m-d");
         $now3 = date("Y-m-d H-i-s");
-        $id_pbt = $_SESSION['id_pbt'];
+        $id_pbt = $this->session->userdata('id_pbt');
        // echo $now2;
         $takwin = $this->Cron_model->takwin_now($now2);
         $t_date=$takwin->tarikh_hotel;

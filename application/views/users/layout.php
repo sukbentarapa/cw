@@ -112,7 +112,7 @@ function printDiv(divID) {
 			</div>
 			<div class="span4">
 				<div style="margin-top:65px;float:right;">
-					Selamat Datang <?php echo $_SESSION['nama_user']; ?>
+					Selamat Datang <?php echo $this->session->userdata('nama_user'); ?>
 				</div>
 			</div>
 		</div>

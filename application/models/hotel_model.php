@@ -25,10 +25,10 @@ class Hotel_model extends CI_Model {
 	}
 
 	public function check_search($limit = NULL, $offset = NULL){	
-		unset($_SESSION['nama_hotel']);
-	   	unset($_SESSION['tarikh_kunci']);	
-		unset($_SESSION['pbt']);
-		unset($_SESSION['nolesen']);
+		$this->session->unset_userdata('nama_hotel');
+		$this->session->unset_userdata('tarikh_kunci');
+		$this->session->unset_userdata('pbt');
+		$this->session->unset_userdata('nolesen');
 		
 		$nama_hotel = $this->input->post('nama_hotel', true );
 		$tarikh_kunci = $this->input->post('tarikh_kunci');
@@ -36,20 +36,20 @@ class Hotel_model extends CI_Model {
 		$nolesen = $this->input->post('nolesen');
 		
 		if(!empty($nama_hotel)){
-			$_SESSION['nama_hotel'] = $nama_hotel;
+			$this->session->set_userdata('nama_hotel', $nama_hotel);
 		}
 
 		if(!empty($tarikh_kunci)){
-			$_SESSION['tarikh_kunci'] = $tarikh_kunci;
+			$this->session->set_userdata('tarikh_kunci', $tarikh_kunci);
 		}
 		
 		if(!empty($pbt)){
-			$_SESSION['pbt'] = $pbt;
+			$this->session->set_userdata('pbt', $pbt);
 		}
 
 		
 		if(!empty($nolesen)){
-			$_SESSION['nolesen'] = $nolesen;
+			$this->session->set_userdata('nolesen', $nolesen);
 		}
 
 	}		
@@ -132,7 +132,7 @@ function check_hotel($no_lesen){
 	}
 	
 	function count_pengusaha(){
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$this->db->select('*');
 		$this->db->from('hotels');
 		$this->db->where('id_pbt', $id_pbt);
@@ -143,7 +143,7 @@ function check_hotel($no_lesen){
 	}	
 
 		function count_pengusaha_aktif(){
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$this->db->select('*');
 		$this->db->from('hotels');
 		$this->db->where('id_pbt', $id_pbt);
@@ -153,7 +153,7 @@ function check_hotel($no_lesen){
         return $rowcount;
 	}
 	function count_pengusaha_takaktif(){
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$this->db->select('*');
 		$this->db->from('hotels');
 		$this->db->where('id_pbt', $id_pbt);
@@ -164,12 +164,12 @@ function check_hotel($no_lesen){
 	}
 
 	function count_penyata(){
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$this->db->select('*');
 		$this->db->from('kn_bayaran_pbt');
 		$this->db->where('id_pbt', $id_pbt);
-		if(!empty($_SESSION['tarikh_kunci'])){
-		$this->db->where('tarikh_kunci', $_SESSION['tarikh_kunci']);
+		if(!empty($this->session->userdata('tarikh_kunci'))){
+		$this->db->where('tarikh_kunci', $this->session->userdata('tarikh_kunci'));
 		}
 		$this->db->group_by("kn_bayaran_pbt.id_kunci_kn");
 	$query = $this->db->get();
@@ -184,11 +184,11 @@ function check_hotel($no_lesen){
 		$this->db->where('status_bayar', 'ok');
 		$this->db->group_by("kn_bayaran_pbt.id_kunci_kn");
 		$this->db->order_by("tarikh_kunci", "desc"); 
-		if(!empty($_SESSION['tarikh_kunci'])){
-		$this->db->like('tarikh_kunci', $_SESSION['tarikh_kunci']);
+		if(!empty($this->session->userdata('tarikh_kunci'))){
+		$this->db->like('tarikh_kunci', $this->session->userdata('tarikh_kunci'));
 		}
-		if(!empty($_SESSION['pbt'])){
-		$this->db->like('jabatan.id', $_SESSION['pbt']);
+		if(!empty($this->session->userdata('pbt'))){
+		$this->db->like('jabatan.id', $this->session->userdata('pbt'));
 		}
 		
 	$query = $this->db->get();
@@ -215,7 +215,7 @@ function check_hotel($no_lesen){
 
 
 	function paging_pengusaha_pbt($limit = NULL, $offset = NULL){
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$this->db->select('*');
 		$this->db->from('hotels');
 		$this->db->join('status','hotels.status_hotel = status.id_status');
@@ -223,12 +223,12 @@ function check_hotel($no_lesen){
 		$this->db->where('status_hotel <>', 3);
 		$this->db->order_by("nama_hotel", "asc"); 
 
-        if(!empty($_SESSION['nama_hotel'])){
-			$this->db->like('hotels.nama_hotel', $_SESSION['nama_hotel']);
+        if(!empty($this->session->userdata('nama_hotel'))){
+			$this->db->like('hotels.nama_hotel', $this->session->userdata('nama_hotel'));
 		}
 
-		if(!empty($_SESSION['nolesen'])){
-			$this->db->like('hotels.no_lesen', $_SESSION['nolesen']);
+		if(!empty($this->session->userdata('nolesen'))){
+			$this->db->like('hotels.no_lesen', $this->session->userdata('nolesen'));
 		}
 
 		$this->db->limit( $limit, $offset );
@@ -240,7 +240,7 @@ function check_hotel($no_lesen){
 
 
 		function paging_pengusaha_pbt_aktif($limit = NULL, $offset = NULL){
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$this->db->select('*');
 		$this->db->from('hotels');
 		$this->db->join('status','hotels.status_hotel = status.id_status');
@@ -248,12 +248,12 @@ function check_hotel($no_lesen){
 		$this->db->where('status_hotel', 1);
 		$this->db->order_by("nama_hotel", "asc"); 
 
-       		 if(!empty($_SESSION['nama_hotel'])){
-			$this->db->like('hotels.nama_hotel', $_SESSION['nama_hotel']);
+		 if(!empty($this->session->userdata('nama_hotel'))){
+			$this->db->like('hotels.nama_hotel', $this->session->userdata('nama_hotel'));
 		}
 
-		if(!empty($_SESSION['nolesen'])){
-			$this->db->like('hotels.no_lesen', $_SESSION['nolesen']);
+		if(!empty($this->session->userdata('nolesen'))){
+			$this->db->like('hotels.no_lesen', $this->session->userdata('nolesen'));
 		}
 
 		$this->db->limit( $limit, $offset );
@@ -264,7 +264,7 @@ function check_hotel($no_lesen){
 	}
 
 	function paging_pengusaha_pbt_takaktif($limit = NULL, $offset = NULL){
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$this->db->select('*');
 		$this->db->from('hotels');
 		$this->db->join('status','hotels.status_hotel = status.id_status');
@@ -272,12 +272,12 @@ function check_hotel($no_lesen){
 		$this->db->where('status_hotel', 2);
 		$this->db->order_by("nama_hotel", "asc"); 
 
-       		 if(!empty($_SESSION['nama_hotel'])){
-			$this->db->like('hotels.nama_hotel', $_SESSION['nama_hotel']);
+		 if(!empty($this->session->userdata('nama_hotel'))){
+			$this->db->like('hotels.nama_hotel', $this->session->userdata('nama_hotel'));
 		}
 
-		if(!empty($_SESSION['nolesen'])){
-			$this->db->like('hotels.no_lesen', $_SESSION['nolesen']);
+		if(!empty($this->session->userdata('nolesen'))){
+			$this->db->like('hotels.no_lesen', $this->session->userdata('nolesen'));
 		}
 
 		$this->db->limit( $limit, $offset );
@@ -288,7 +288,7 @@ function check_hotel($no_lesen){
 	}
 
 	function paging_pengusaha_pbt2(){
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$this->db->select('*');
 		$this->db->from('hotels');
 		$this->db->join('status','hotels.status_hotel = status.id_status');
@@ -301,7 +301,7 @@ function check_hotel($no_lesen){
 		return $query->result();
 	}
 	function paging_pengusaha_pbt_aktif2(){
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$this->db->select('*');
 		$this->db->from('hotels');
 		$this->db->join('status','hotels.status_hotel = status.id_status');
@@ -314,7 +314,7 @@ function check_hotel($no_lesen){
 		return $query->result();
 	}
 	function paging_pengusaha_pbt_takaktif2(){
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$this->db->select('*');
 		$this->db->from('hotels');
 		$this->db->join('status','hotels.status_hotel = status.id_status');
@@ -328,7 +328,7 @@ function check_hotel($no_lesen){
 	}
 
 	function senarai_pbt(){
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$this->db->select('*');
 		$this->db->from('jabatan');
 		$this->db->where('id', $id_pbt); 
@@ -341,16 +341,16 @@ function check_hotel($no_lesen){
 	}
 
 	function paging_cetak_penyata($limit = NULL, $offset = NULL){
-		$id_pbt = $_SESSION['id_pbt'];
-		//$tarikh_kunci = $_SESSION['tarikh_kunci'];
+		$id_pbt = $this->session->userdata('id_pbt');
+		//$tarikh_kunci = $this->session->userdata('tarikh_kunci');
 		$this->db->select('*, sum(jumlah) as total');
 		$this->db->from('kn_bayaran_pbt');
 		$this->db->where('id_pbt', $id_pbt);
 		$this->db->group_by("kn_bayaran_pbt.id_kunci_kn");
 		//$this->db->where('tarikh_kunci',$tarikh_kunci);
 		$this->db->order_by("tarikh_kunci", "desc"); 
-        	if(!empty($_SESSION['tarikh_kunci'])){
-			$this->db->where('tarikh_kunci', $_SESSION['tarikh_kunci']);
+		if(!empty($this->session->userdata('tarikh_kunci'))){
+			$this->db->where('tarikh_kunci', $this->session->userdata('tarikh_kunci'));
 		}
 
 		$this->db->limit( $limit, $offset );
@@ -371,11 +371,11 @@ function check_hotel($no_lesen){
 		$this->db->group_by("kn_bayaran_pbt.id_kunci_kn");
 		//$this->db->where('tarikh_kunci',$tarikh_kunci);
 		$this->db->order_by("tarikh_kunci", "desc"); 
-        	if(!empty($_SESSION['tarikh_kunci'])){
-			$this->db->like('tarikh_kunci', $_SESSION['tarikh_kunci']);
+		if(!empty($this->session->userdata('tarikh_kunci'))){
+			$this->db->like('tarikh_kunci', $this->session->userdata('tarikh_kunci'));
 		}
-			if(!empty($_SESSION['pbt'])){
-		$this->db->like('jabatan.id', $_SESSION['pbt']);
+			if(!empty($this->session->userdata('pbt'))){
+		$this->db->like('jabatan.id', $this->session->userdata('pbt'));
 		}
 		//$this->db->limit( $limit, $offset );
 	
@@ -434,7 +434,7 @@ function cbx_tahun(){
     }
 
 	function list_pengusaha(){
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$this->db->select('*');
 		$this->db->from('hotels');
 		$this->db->where('id_pbt', $id_pbt);
@@ -501,7 +501,7 @@ function cbx_tahun(){
 	}
 	
 	function detail_pengusaha_pbt($id){
-		$iduser = $_SESSION['iduser'];
+		$iduser = $this->session->userdata('iduser');
 	    $this->db->select('hotels.nama_hotel,hotels.no_fail,hotels.nama_pemegang,hotels.alamat_harta,hotels.no_lesen,hotels.no_telefon,
 		hotels.noic_nosyarikat,jabatan.nama_jabatan,jabatan.alamat,jabatan.gambar_jabatan,
 		jabatan.kod_hasil_jabatan,jabatan.kod_amanah_jabatan,jabatan.kod_hasil,jabatan.kod_amanah,hotels.status_hotel,hotels.bil_bilik');
@@ -535,7 +535,7 @@ function cbx_tahun(){
 	}
 	
 	function carian_pengusaha($no_lesen){
-		$id_pbt = $_SESSION['id_pbt'];
+		$id_pbt = $this->session->userdata('id_pbt');
 		$this->db->select('hotels.*,kategori_hotel.kadar_caj');
 	    $this->db->from('hotels');
 		$this->db->join('kategori_hotel','kategori_hotel.id_kat = hotels.kat_hotel','left');
