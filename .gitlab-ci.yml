@@ -1,10 +1,28 @@
+# deploy:
+#   stage: deploy
+#   tags:    
+#     - mac
+#     - deploy
+#   script:
+#     - echo "Deploying using sshpass..."
+#     - /opt/homebrew/bin/sshpass -p "$DEPLOY_PASSWORD" ssh -o StrictHostKeyChecking=no -l cwmel9586 192.168.2.91 "
+#         cd sistem-caj-warisan &&
+#         git pull origin master"
 deploy:
   stage: deploy
-  tags:    
-    - mac
+  tags:
     - deploy
+    - master
+  variables:
+    GIT_SSH_COMMAND: "ssh -o StrictHostKeyChecking=no"
+  before_script:
+    - 'which ssh-agent || (dnf -y install openssh-clients || true)'
+    - eval "$(ssh-agent -s)"
+    - echo "$DEPLOY_SSH_PRIVATE_KEY" > id_rsa
+    - chmod 600 id_rsa
+    - ssh-add id_rsa
+    - mkdir -p ~/.ssh
+    - ssh-keyscan -H 192.168.2.91 >> ~/.ssh/known_hosts
   script:
-    - echo "Deploying using sshpass..."
-    - /opt/homebrew/bin/sshpass -p "$DEPLOY_PASSWORD" ssh -o StrictHostKeyChecking=no -l cwmel9586 192.168.2.91 "
-        cd sistem-caj-warisan &&
-        git pull origin master"
+    - echo "Deploying with SSH key..."
+    - ssh cwmel9586@192.168.2.91 "cd sistem-caj-warisan && git pull melaka master"
