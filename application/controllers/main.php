@@ -27,8 +27,8 @@ class Main extends CI_Controller {
 		$this->form_validation->set_rules('katalaluan','katalaluan', 'trim|required', 'xss_clean');
 		if($this->form_validation->run() == FALSE){
 		}else{
-			$no_lesen = mysql_real_escape_string($this->input->post('no_lesen', TRUE));
-			$katalaluan = mysql_real_escape_string($this->input->post('katalaluan', TRUE));
+			$no_lesen = $this->db->escape_str($this->input->post('no_lesen', TRUE));
+			$katalaluan = $this->db->escape_str($this->input->post('katalaluan', TRUE));
 			$katalaluan = sha1($katalaluan);
 			if($this->Login_model->login_user_lesen($no_lesen) == FALSE){
 				$data['message'] = '<div class="alert alert-error">No lesen tiada dalam rekod</div>';
@@ -211,8 +211,8 @@ class Main extends CI_Controller {
 		$this->form_validation->set_rules('katalaluan','katalaluan', 'trim|required', 'xss_clean');
 		if($this->form_validation->run() == FALSE){
 		}else{
-			$no_ic = mysql_real_escape_string($this->input->post('no_ic', TRUE));
-			$katalaluan = mysql_real_escape_string($this->input->post('katalaluan', TRUE));
+			$no_ic = $this->db->escape_str($this->input->post('no_ic', TRUE));
+			$katalaluan = $this->db->escape_str($this->input->post('katalaluan', TRUE));
 			$katalaluan = sha1($katalaluan);
 			if($this->Login_model->login_pbt_ic($no_ic) == FALSE){
 				$data['message'] = '<div class="alert alert-error">No kad pengenalan tiada dalam rekod</div>';
@@ -246,8 +246,8 @@ class Main extends CI_Controller {
 		$this->form_validation->set_rules('katalaluan','katalaluan', 'trim|required', 'xss_clean');
 		if($this->form_validation->run() == FALSE){
 		}else{
-			$no_ic = mysql_real_escape_string($this->input->post('no_ic', TRUE));
-			$katalaluan = mysql_real_escape_string($this->input->post('katalaluan', TRUE));
+			$no_ic = $this->db->escape_str($this->input->post('no_ic', TRUE));
+			$katalaluan = $this->db->escape_str($this->input->post('katalaluan', TRUE));
 			$katalaluan = sha1($katalaluan);
 			if($this->Login_model->login_ukt_ic($no_ic) == FALSE){
 				$data['message'] = '<div class="alert alert-error">No kad pengenalan tiada dalam rekod</div>';

@@ -323,7 +323,9 @@ ul.sub-level li {
 
 <input type="button" onclick="tableToExcel('testTable', 'sheet1')" value="Export to Excel">
 <?php
-$result = mysql_query("SELECT * from bayaran_resit
+$CI =& get_instance();
+$link = $CI->db->conn_id;
+$result = mysqli_query($link, "SELECT * from bayaran_resit
 
 join bayaran_bulan on bayaran_resit.id_bayaran_bulan=bayaran_bulan.id
 
@@ -337,7 +339,7 @@ $totalKeseluruhan = 0;
 
 $totalKeseluruhan_60 =0;
 
-$resultK = mysql_query("SELECT id,nama_singkat from jabatan where kat_jabatan=1 and id = $id_jab order by rank asc;");
+$resultK = mysqli_query($link, "SELECT id,nama_singkat from jabatan where kat_jabatan=1 and id = $id_jab order by rank asc;");
 
 if(!isset($_POST['Submit'])){
 
@@ -349,16 +351,16 @@ echo "<tr>";
 echo "<th bgcolor='#99FF33' width=50>".'BIL'."</th>";
 echo "<th bgcolor='#99FF33' width=350>". 'TAHUN' ."</th>";
 
-while($rowK = mysql_fetch_array($resultK))
+while($rowK = mysqli_fetch_array($resultK))
 
   {
 
 echo "<th bgcolor='#99FF33' width=250>". $rowK['nama_singkat'] ."</th>";}
 echo "</tr>";
 
-while($row = mysql_fetch_array($result))
+while($row = mysqli_fetch_array($result))
   {
-$resultK1 = mysql_query("SELECT id from jabatan where kat_jabatan=1 and id = $id_jab order by rank asc ;");	  
+$resultK1 = mysqli_query($link, "SELECT id from jabatan where kat_jabatan=1 and id = $id_jab order by rank asc ;");
 echo "<tr bgcolor=#FFFFFF onMouseOver=this.bgColor='#ECE5B6'; onMouseOut=this.bgColor='#FFFFFF';>";
 
 echo "<td align='center'>" . $n++ . "&nbsp;</td>";
@@ -369,7 +371,7 @@ $jumlah=0;
 
 
 
-while($rowK1 = mysql_fetch_array($resultK1))
+while($rowK1 = mysqli_fetch_array($resultK1))
 
 
 
@@ -381,14 +383,14 @@ while($rowK1 = mysql_fetch_array($resultK1))
 
 	  $id_pbt = $rowK1['id'];
 
-	  $result1 = mysql_query("select sum(bayaran_bulan.jumlah) from bayaran_bulan
+	  $result1 = mysqli_query($link, "select sum(bayaran_bulan.jumlah) from bayaran_bulan
 	  join hotels on hotels.id=bayaran_bulan.id_hotel where bayaran_bulan.tahun=$tahun and hotels.id_pbt=$id_pbt
 	  and bayaran_bulan.status_bayaran <> 2 and hotels.status_hotel <>'3' limit 1
 	  ");
 
 
 
-	  $row1 = mysql_fetch_array($result1 );
+	  $row1 = mysqli_fetch_array($result1 );
 
 	  $num_rows = $row1[0];
 
@@ -405,9 +407,9 @@ echo "<tr bgcolor=#FFFFFF onMouseOver=this.bgColor='#F5A9A9'; onMouseOut=this.bg
 
 echo "<td align='right' colspan='2' bgcolor='#99FF33'>&nbsp;<strong>Jumlah Kutipan Terkumpul</strong>&nbsp;&nbsp;&nbsp;</td>";
 
-$resultK2 = mysql_query("select * from jabatan where kat_jabatan=1 and id = $id_jab ;");
+$resultK2 = mysqli_query($link, "select * from jabatan where kat_jabatan=1 and id = $id_jab ;");
 
-while($rowK2 = mysql_fetch_array($resultK2))
+while($rowK2 = mysqli_fetch_array($resultK2))
 
   {
 
@@ -416,7 +418,7 @@ while($rowK2 = mysql_fetch_array($resultK2))
 	  $id_pbt=$rowK2['id'];
 
 
-	  $result2 = mysql_query("select sum(jumlah) from hotels
+	  $result2 = mysqli_query($link, "select sum(jumlah) from hotels
 join bayaran_bulan on hotels.id=bayaran_bulan.id_hotel
 where hotels.status_hotel <> 3
 and hotels.id_pbt = $id_pbt
@@ -425,7 +427,7 @@ and bayaran_bulan.status_bayaran <> 2
 
 
 
-	  $row2 = mysql_fetch_array($result2);
+	  $row2 = mysqli_fetch_array($result2);
 
 
 
@@ -445,7 +447,7 @@ echo "<tr bgcolor=#FFFFFF onMouseOver=this.bgColor='#F5A9A9'; onMouseOut=this.bg
 //-------------------------------//TABLE UNTUK REPORT BAYARAN PBT KE UKT//////-------------------------------------------------
 //guna sql ni jika nak table tahun keluar based pada tarikh_bayar
 
-//$result = mysql_query("SELECT * from kunci_kn 
+//$result = mysqli_query($link, "SELECT * from kunci_kn
 
 //join kn_bayaran on kn_bayaran.id_kunci_kn = kunci_kn.id 
 
@@ -455,7 +457,7 @@ echo "<tr bgcolor=#FFFFFF onMouseOver=this.bgColor='#F5A9A9'; onMouseOut=this.bg
 
 //");
 
-$result = mysql_query("SELECT * from kunci_kn 
+$result = mysqli_query($link, "SELECT * from kunci_kn
 
 join kn_bayaran on kn_bayaran.id_kunci_kn = kunci_kn.id 
 
@@ -477,7 +479,7 @@ $totalKeseluruhan = 0;
 
 $totalKeseluruhan_60 =0;
 
-$resultK = mysql_query("SELECT id,nama_singkat from jabatan where kat_jabatan=1 and id = $id_jab order by rank asc ;");
+$resultK = mysqli_query($link, "SELECT id,nama_singkat from jabatan where kat_jabatan=1 and id = $id_jab order by rank asc ;");
 
 echo "<tr>";
 
@@ -489,22 +491,22 @@ echo "<th bgcolor='#99FF33'>".'BIL'."</th>";
 
 echo "<th bgcolor='#99FF33'>". 'TAHUN' ."</th>";
 
-while($rowK = mysql_fetch_array($resultK))
+while($rowK = mysqli_fetch_array($resultK))
 
   {
 
 echo "<th bgcolor='#99FF33'>". $rowK['nama_singkat'] ."</th>";}
 echo "</tr>";
 
-$resultT = mysql_query("SELECT * from bayaran_resit 
+$resultT = mysqli_query($link, "SELECT * from bayaran_resit
 where status_bayaran = 'semasa'
 group by year(tarikh_bayaran)");
-while($rowT = mysql_fetch_array($resultT))
+while($rowT = mysqli_fetch_array($resultT))
   {
 
 
 
-$resultK1 = mysql_query("SELECT id from jabatan where kat_jabatan=1 and id = $id_jab ;");	  
+$resultK1 = mysqli_query($link, "SELECT id from jabatan where kat_jabatan=1 and id = $id_jab ;");
 
 
 
@@ -530,7 +532,7 @@ echo "<td>&nbsp;&nbsp;Jumlah Bayaran Tahun " .date('Y',strtotime(str_replace('-'
 
 $jumlah=0;
 
-while($rowK1 = mysql_fetch_array($resultK1))
+while($rowK1 = mysqli_fetch_array($resultK1))
 
 
 
@@ -549,14 +551,14 @@ while($rowK1 = mysql_fetch_array($resultK1))
 
 		//result keluarkan bayaran
 
-	  	$result1 = mysql_query("select sum(bayaran) from bayaran_resit 
+		$result1 = mysqli_query($link, "select sum(bayaran) from bayaran_resit
 	  	where YEAR(bayaran_resit.tarikh_bayaran)=$tahun and bayaran_resit.id_pbt=$id_pbt and bayaran_resit.status_resit <> '2'
 		and bayaran_resit.status_resit <> '3'
 	  	");
 
 
 
-	  	$row1 = mysql_fetch_array($result1 );
+		$row1 = mysqli_fetch_array($result1 );
 
 	  	$num_rows = $row1[0];
 
@@ -576,21 +578,21 @@ echo "<tr bgcolor=#FFFFFF onMouseOver=this.bgColor='#F5A9A9'; onMouseOut=this.bg
 
 echo "<td align='right' colspan='2'>&nbsp;<strong>Jumlah Bayaran Keseluruhan</strong>&nbsp;&nbsp;&nbsp;</td>";
 
-$resultK2 = mysql_query("select * from jabatan where kat_jabatan=1 and id = $id_jab ;");
+$resultK2 = mysqli_query($link, "select * from jabatan where kat_jabatan=1 and id = $id_jab ;");
 
-while($rowK2 = mysql_fetch_array($resultK2))
+while($rowK2 = mysqli_fetch_array($resultK2))
 
   {
 
 	  $id_pbt=$rowK2['id'];
 
-	  $result2 = mysql_query("select sum(bayaran) from bayaran_resit
+	  $result2 = mysqli_query($link, "select sum(bayaran) from bayaran_resit
 	  join bayaran_bulan on bayaran_resit.id_bayaran_bulan=bayaran_bulan.id
 	  where bayaran_resit.id_pbt=$id_pbt and bayaran_resit.status_resit <> '2'
 	  and bayaran_resit.status_resit <> '3'
 		");
 
-	  $row2 = mysql_fetch_array($result2);
+	  $row2 = mysqli_fetch_array($result2);
 
 	  $num_rows = $row2[0];
 
@@ -605,9 +607,9 @@ echo "<tr bgcolor=#FFFFFF onMouseOver=this.bgColor='#F5A9A9'; onMouseOut=this.bg
 
 echo "<td align='right' colspan='2' bgcolor='#99FF33'>&nbsp;<strong>Jumlah Tunggakan Hotel Kepada PBT</strong>&nbsp;&nbsp;&nbsp;</td>";
 
-$resultK3 = mysql_query("select * from jabatan where kat_jabatan=1 and id = $id_jab ;");
+$resultK3 = mysqli_query($link, "select * from jabatan where kat_jabatan=1 and id = $id_jab ;");
 
-while($rowK3 = mysql_fetch_array($resultK3))
+while($rowK3 = mysqli_fetch_array($resultK3))
 
   {
 
@@ -617,7 +619,7 @@ while($rowK3 = mysql_fetch_array($resultK3))
 
 
 
-	  $result3 = mysql_query("select sum(jumlah) from hotels
+	  $result3 = mysqli_query($link, "select sum(jumlah) from hotels
 join bayaran_bulan on hotels.id=bayaran_bulan.id_hotel
 where hotels.status_hotel <> 3
 and hotels.id_pbt = $id_pbt
@@ -627,7 +629,7 @@ and bayaran_bulan.status_bayaran <> 2
 
 
 
-	  $row3 = mysql_fetch_array($result3);
+	  $row3 = mysqli_fetch_array($result3);
 
 	  
 
@@ -635,14 +637,14 @@ and bayaran_bulan.status_bayaran <> 2
 
 	  
 
-	  $result4 = mysql_query("select sum(bayaran) from bayaran_resit
+	  $result4 = mysqli_query($link, "select sum(bayaran) from bayaran_resit
 	  join bayaran_bulan on bayaran_resit.id_bayaran_bulan=bayaran_bulan.id
 	  where bayaran_resit.id_pbt=$id_pbt and bayaran_resit.status_resit <> 2
 		");
 
 
 
-	  $row4 = mysql_fetch_array($result4);
+	  $row4 = mysqli_fetch_array($result4);
 
 	  
 
@@ -690,7 +692,7 @@ else if(empty($min) && empty($dun) && !empty($max)  && !empty($date1) && !empty(
 
 
 
-$resultK = mysql_query("SELECT * FROM property_types where id_agensi ='$id_agensi'");
+$resultK = mysqli_query($link, "SELECT * FROM property_types where id_agensi ='$id_agensi'");
 
 
 
@@ -714,7 +716,7 @@ echo "<th bgcolor='#99FF33'>". 'DUN' ."</th>";
 
 
 
-while($rowK = mysql_fetch_array($resultK))
+while($rowK = mysqli_fetch_array($resultK))
 
 
 
@@ -734,7 +736,7 @@ echo "</tr>";
 
 
 
-while($row = mysql_fetch_array($result))
+while($row = mysqli_fetch_array($result))
 
 
 
@@ -742,7 +744,7 @@ while($row = mysql_fetch_array($result))
 
 
 
-$resultK1 = mysql_query("SELECT * FROM property_types where id_agensi ='$id_agensi'");	  
+$resultK1 = mysqli_query($link, "SELECT * FROM property_types where id_agensi ='$id_agensi'");
 
 
 
@@ -774,7 +776,7 @@ $jumlah=0;
 
 
 
-while($rowK1 = mysql_fetch_array($resultK1))
+while($rowK1 = mysqli_fetch_array($resultK1))
 
 
 
@@ -802,11 +804,11 @@ while($rowK1 = mysql_fetch_array($resultK1))
 
 
 
-		//  $query04 = mysql_query("select sum(total_bank_in) from slip_bank_pzm where no_slip_bank='$no_slip_bank'") or die(mysql_error());
+		//  $query04 = mysqli_query($link, "select sum(total_bank_in) from slip_bank_pzm where no_slip_bank='$no_slip_bank'") or die(mysqli_error($link));
 
 
 
-		//$row04 = mysql_fetch_array($query04);
+		//$row04 = mysqli_fetch_array($query04);
 
 
 
@@ -818,7 +820,7 @@ while($rowK1 = mysql_fetch_array($resultK1))
 
 
 
-	  $result7 = mysql_query("SELECT kemaskini_hartanah.total_lotbumi_terjual 
+	  $result7 = mysqli_query($link, "SELECT kemaskini_hartanah.total_lotbumi_terjual
 
 
 
@@ -862,7 +864,7 @@ AND properties.id_agensi = '$id_agensi'");
 
 
 
-	  $row7 = mysql_fetch_array($result7 );
+	  $row7 = mysqli_fetch_array($result7 );
 
 
 
@@ -910,11 +912,11 @@ echo "<td align='right' colspan='2'>&nbsp;<strong>Jumlah Keseluruhan</strong>&nb
 
 
 
-$resultK2 = mysql_query("SELECT * FROM property_types where id_agensi ='$id_agensi'");
+$resultK2 = mysqli_query($link, "SELECT * FROM property_types where id_agensi ='$id_agensi'");
 
 
 
-while($rowK2 = mysql_fetch_array($resultK2))
+while($rowK2 = mysqli_fetch_array($resultK2))
 
 
 
@@ -938,7 +940,7 @@ while($rowK2 = mysql_fetch_array($resultK2))
 
 
 
-	  $result8 = mysql_query("SELECT kemaskini_hartanah.total_lotbumi_terjual 
+	  $result8 = mysqli_query($link, "SELECT kemaskini_hartanah.total_lotbumi_terjual
 
 
 
@@ -978,7 +980,7 @@ while($rowK2 = mysql_fetch_array($resultK2))
 
 
 
-	  $row8 = mysql_fetch_array($result8);
+	  $row8 = mysqli_fetch_array($result8);
 
 
 
@@ -1024,7 +1026,7 @@ echo "</table>";
 
 else if(!empty($dun) && !empty($date1) && !empty($date2) && empty($min) && empty($max)) {
 
-$resultK = mysql_query("SELECT property_types.type_detail,property_types.id 
+$resultK = mysqli_query($link, "SELECT property_types.type_detail,property_types.id
 
 FROM `property_types` join properties ON property_types.id=properties.property_type 
 
@@ -1040,7 +1042,7 @@ echo "<th bgcolor='#99FF33'>".'BIL'."</th>";
 
 echo "<th bgcolor='#99FF33'>". 'DUN' ."</th>";
 
-while($rowK = mysql_fetch_array($resultK))
+while($rowK = mysqli_fetch_array($resultK))
 
   {
 
@@ -1050,7 +1052,7 @@ echo "<th bgcolor='#99FF33'>". 'JUMLAH' ."</th>";
 
 echo "</tr>";
 
-$resultK1 = mysql_query("SELECT property_types.type_detail,property_types.id 
+$resultK1 = mysqli_query($link, "SELECT property_types.type_detail,property_types.id
 
 FROM `property_types` join properties ON property_types.id=properties.property_type 
 
@@ -1062,9 +1064,9 @@ echo "<tr bgcolor=#FFFFFF onMouseOver=this.bgColor='#ECE5B6'; onMouseOut=this.bg
 
 echo "<td align='center'>" . $n++ . "&nbsp;</td>";
 
-$resultA = mysql_query("SELECT * FROM dun");	
+$resultA = mysqli_query($link, "SELECT * FROM dun");
 
-while($rowA = mysql_fetch_array($resultA))
+while($rowA = mysqli_fetch_array($resultA))
 
   {
 
@@ -1078,7 +1080,7 @@ while($rowA = mysql_fetch_array($resultA))
 
 $jumlah=0;
 
-while($rowK1 = mysql_fetch_array($resultK1))
+while($rowK1 = mysqli_fetch_array($resultK1))
 
   {
 
@@ -1088,13 +1090,13 @@ while($rowK1 = mysql_fetch_array($resultK1))
 
 		//coding dari mun ////
 
-		//  $query04 = mysql_query("select sum(total_bank_in) from slip_bank_pzm where no_slip_bank='$no_slip_bank'") or die(mysql_error());
+		//  $query04 = mysqli_query($link, "select sum(total_bank_in) from slip_bank_pzm where no_slip_bank='$no_slip_bank'") or die(mysqli_error($link));
 
-		//$row04 = mysql_fetch_array($query04);
+		//$row04 = mysqli_fetch_array($query04);
 
 		//$bayaran_rm_04 = $row04[0] + $bayaran_rm_04;
 
-$result3 = mysql_query("SELECT sum(kemaskini_hartanah.lot_bukanbumi_terkini_terjual), properties.dun, dun.nama_dun, properties.property_type, properties.property_type, property_types.type_detail
+$result3 = mysqli_query($link, "SELECT sum(kemaskini_hartanah.lot_bukanbumi_terkini_terjual), properties.dun, dun.nama_dun, properties.property_type, properties.property_type, property_types.type_detail
 
 FROM properties
 
@@ -1112,7 +1114,7 @@ AND properties.dun='$dun'
 
 AND properties.id_agensi = '$id_agensi'");
 
-		$row3 = mysql_fetch_array($result3 );
+		$row3 = mysqli_fetch_array($result3 );
 
 		$num_rows = $row3[0];
 
@@ -1130,11 +1132,11 @@ echo "<tr bgcolor=#FFFFFF onMouseOver=this.bgColor='#F5A9A9'; onMouseOut=this.bg
 
 /*echo "<td align='right' colspan='2'>&nbsp;<strong>Jumlah Keseluruhan</strong>&nbsp;&nbsp;&nbsp;</td>";
 
-$resultK2 = mysql_query("SELECT * FROM property_types where id_agensi ='$id_agensi'");
+$resultK2 = mysqli_query($link, "SELECT * FROM property_types where id_agensi ='$id_agensi'");
 
 
 
-while($rowK2 = mysql_fetch_array($resultK2))
+while($rowK2 = mysqli_fetch_array($resultK2))
 
 
 
@@ -1158,7 +1160,7 @@ while($rowK2 = mysql_fetch_array($resultK2))
 
 
 
-	   $result4 = mysql_query("SELECT sum(kemaskini_hartanah.lot_bukanbumi_terkini_terjual) 
+	   $result4 = mysqli_query($link, "SELECT sum(kemaskini_hartanah.lot_bukanbumi_terkini_terjual)
 
 
 
@@ -1190,7 +1192,7 @@ AND properties.id_agensi = '$id_agensi'");
 
 
 
-	  $row4 = mysql_fetch_array($result4);
+	  $row4 = mysqli_fetch_array($result4);
 
 
 
@@ -1236,7 +1238,7 @@ echo "</table>";
 
 else if(!empty($dun) && !empty($date1) && !empty($date2) && !empty($min) && !empty($max)){
 
-$resultK = mysql_query("SELECT property_types.type_detail,property_types.id 
+$resultK = mysqli_query($link, "SELECT property_types.type_detail,property_types.id
 
 FROM `property_types` join properties ON property_types.id=properties.property_type 
 
@@ -1252,7 +1254,7 @@ echo "<th bgcolor='#99FF33'>".'BIL'."</th>";
 
 echo "<th bgcolor='#99FF33'>". 'DUN' ."</th>";
 
-while($rowK = mysql_fetch_array($resultK))
+while($rowK = mysqli_fetch_array($resultK))
 
   {
 
@@ -1262,7 +1264,7 @@ echo "<th bgcolor='#99FF33'>". 'JUMLAH' ."</th>";
 
 echo "</tr>";
 
-$resultK1 = mysql_query("SELECT property_types.type_detail,property_types.id 
+$resultK1 = mysqli_query($link, "SELECT property_types.type_detail,property_types.id
 
 FROM `property_types` join properties ON property_types.id=properties.property_type 
 
@@ -1276,9 +1278,9 @@ echo "<tr bgcolor=#FFFFFF onMouseOver=this.bgColor='#ECE5B6'; onMouseOut=this.bg
 
 echo "<td align='center'>" . $n++ . "&nbsp;</td>";
 
-$resultA = mysql_query("SELECT * FROM dun");	
+$resultA = mysqli_query($link, "SELECT * FROM dun");
 
-while($rowA = mysql_fetch_array($resultA))
+while($rowA = mysqli_fetch_array($resultA))
 
   {
 
@@ -1292,7 +1294,7 @@ while($rowA = mysql_fetch_array($resultA))
 
 $jumlah=0;
 
-while($rowK1 = mysql_fetch_array($resultK1))
+while($rowK1 = mysqli_fetch_array($resultK1))
 
   {
 
@@ -1302,13 +1304,13 @@ while($rowK1 = mysql_fetch_array($resultK1))
 
 		//coding dari mun ////
 
-		//  $query04 = mysql_query("select sum(total_bank_in) from slip_bank_pzm where no_slip_bank='$no_slip_bank'") or die(mysql_error());
+		//  $query04 = mysqli_query($link, "select sum(total_bank_in) from slip_bank_pzm where no_slip_bank='$no_slip_bank'") or die(mysqli_error($link));
 
-		//$row04 = mysql_fetch_array($query04);
+		//$row04 = mysqli_fetch_array($query04);
 
 		//$bayaran_rm_04 = $row04[0] + $bayaran_rm_04;
 
-	  $result5 = mysql_query("SELECT sum(kemaskini_hartanah.lot_bukanbumi_terkini_terjual) 
+	  $result5 = mysqli_query($link, "SELECT sum(kemaskini_hartanah.lot_bukanbumi_terkini_terjual)
 
 FROM kemaskini_hartanah
 
@@ -1326,7 +1328,7 @@ AND properties.dun='$dun'
 
 AND properties.id_agensi = '$id_agensi'");
 
-	  $row5 = mysql_fetch_array($result5 );
+	  $row5 = mysqli_fetch_array($result5 );
 
 	  $num_rows = $row5[0];
 
@@ -1350,11 +1352,11 @@ echo "<tr bgcolor=#FFFFFF onMouseOver=this.bgColor='#F5A9A9'; onMouseOut=this.bg
 
 
 
-$resultK2 = mysql_query("SELECT * FROM property_types where id_agensi ='$id_agensi'");
+$resultK2 = mysqli_query($link, "SELECT * FROM property_types where id_agensi ='$id_agensi'");
 
 
 
-while($rowK2 = mysql_fetch_array($resultK2))
+while($rowK2 = mysqli_fetch_array($resultK2))
 
 
 
@@ -1378,7 +1380,7 @@ while($rowK2 = mysql_fetch_array($resultK2))
 
 
 
-	  $result6 = mysql_query("SELECT sum(kemaskini_hartanah.lot_bukanbumi_terkini_terjual) 
+	  $result6 = mysqli_query($link, "SELECT sum(kemaskini_hartanah.lot_bukanbumi_terkini_terjual)
 
 
 
@@ -1418,7 +1420,7 @@ AND properties.id_agensi = '$id_agensi'");
 
 
 
-	  $row6 = mysql_fetch_array($result6);
+	  $row6 = mysqli_fetch_array($result6);
 
 
 
@@ -1466,7 +1468,7 @@ echo "</table>";
 
 
 
-$resultK = mysql_query("SELECT * FROM property_types where id_agensi ='$id_agensi'");
+$resultK = mysqli_query($link, "SELECT * FROM property_types where id_agensi ='$id_agensi'");
 
 
 
@@ -1490,7 +1492,7 @@ echo "<th bgcolor='#99FF33'>". 'DAERAH' ."</th>";
 
 
 
-while($rowK = mysql_fetch_array($resultK))
+while($rowK = mysqli_fetch_array($resultK))
 
 
 
@@ -1510,7 +1512,7 @@ echo "</tr>";
 
 
 
-while($row = mysql_fetch_array($result))
+while($row = mysqli_fetch_array($result))
 
 
 
@@ -1518,7 +1520,7 @@ while($row = mysql_fetch_array($result))
 
 
 
-$resultK1 = mysql_query("SELECT * FROM property_types where id_agensi ='$id_agensi'");	  
+$resultK1 = mysqli_query($link, "SELECT * FROM property_types where id_agensi ='$id_agensi'");
 
 
 
@@ -1550,7 +1552,7 @@ $jumlah=0;
 
 
 
-while($rowK1 = mysql_fetch_array($resultK1))
+while($rowK1 = mysqli_fetch_array($resultK1))
 
 
 
@@ -1582,11 +1584,11 @@ while($rowK1 = mysql_fetch_array($resultK1))
 
 
 
-		//  $query04 = mysql_query("select sum(total_bank_in) from slip_bank_pzm where no_slip_bank='$no_slip_bank'") or die(mysql_error());
+		//  $query04 = mysqli_query($link, "select sum(total_bank_in) from slip_bank_pzm where no_slip_bank='$no_slip_bank'") or die(mysqli_error($link));
 
 
 
-		//$row04 = mysql_fetch_array($query04);
+		//$row04 = mysqli_fetch_array($query04);
 
 
 
@@ -1598,7 +1600,7 @@ while($rowK1 = mysql_fetch_array($resultK1))
 
 
 
-	  $result5 = mysql_query("SELECT sum(kemaskini_hartanah.lot_bukanbumi_terkini_terjual) 
+	  $result5 = mysqli_query($link, "SELECT sum(kemaskini_hartanah.lot_bukanbumi_terkini_terjual)
 
 
 
@@ -1650,7 +1652,7 @@ AND properties.id_agensi = '$id_agensi'");
 
 
 
-	  $row5 = mysql_fetch_array($result5 );
+	  $row5 = mysqli_fetch_array($result5 );
 
 
 
@@ -1698,11 +1700,11 @@ echo "<td align='right' colspan='2'>&nbsp;<strong>Jumlah Keseluruhan</strong>&nb
 
 
 
-$resultK2 = mysql_query("SELECT * FROM property_types where id_agensi ='$id_agensi'");
+$resultK2 = mysqli_query($link, "SELECT * FROM property_types where id_agensi ='$id_agensi'");
 
 
 
-while($rowK2 = mysql_fetch_array($resultK2))
+while($rowK2 = mysqli_fetch_array($resultK2))
 
 
 
@@ -1726,7 +1728,7 @@ while($rowK2 = mysql_fetch_array($resultK2))
 
 
 
-	  $result6 = mysql_query("SELECT sum(kemaskini_hartanah.lot_bukanbumi_terkini_terjual) 
+	  $result6 = mysqli_query($link, "SELECT sum(kemaskini_hartanah.lot_bukanbumi_terkini_terjual)
 
 
 
@@ -1762,7 +1764,7 @@ while($rowK2 = mysql_fetch_array($resultK2))
 
 
 
-	  $row6 = mysql_fetch_array($result6);
+	  $row6 = mysqli_fetch_array($result6);
 
 
 
@@ -1826,7 +1828,7 @@ echo "<th bgcolor='#99FF33'>". 'DUN' ."</th>";
 
 
 
-while($rowK = mysql_fetch_array($resultK))
+while($rowK = mysqli_fetch_array($resultK))
 
 
 

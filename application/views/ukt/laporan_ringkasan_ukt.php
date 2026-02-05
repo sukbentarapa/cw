@@ -42,7 +42,9 @@ $(document).ready(function(){
 
 		$.ajax({
 
-			url: "<?php echo base_url(); ?>main/cbx_parlimen/" + parlimen,
+			url: "<?php
+$CI =& get_instance();
+$link = $CI->db->conn_id; echo base_url(); ?>main/cbx_parlimen/" + parlimen,
 
 			
 
@@ -317,7 +319,7 @@ ul.sub-level li {
 
 
 
-$result = mysql_query("SELECT * from bayaran_resit
+$result = mysqli_query($link, "SELECT * from bayaran_resit
 join bayaran_bulan on bayaran_resit.id_bayaran_bulan=bayaran_bulan.id
 where bayaran_resit.status_resit <> 2
 group by bayaran_bulan.tahun order by bayaran_bulan.tahun");
@@ -328,7 +330,7 @@ $n=1;
 
 $totalKeseluruhan = 0;
 $totalKeseluruhan_60 =0;
-$resultK = mysql_query("SELECT id,nama_singkat from jabatan where kat_jabatan=1 order by rank asc");
+$resultK = mysqli_query($link, "SELECT id,nama_singkat from jabatan where kat_jabatan=1 order by rank asc");
 
 if(!isset($_POST['Submit'])){
 
@@ -381,7 +383,7 @@ echo "<th bgcolor='#99FF33'>".'BIL'."</th>";
 
 echo "<th bgcolor='#99FF33'>". 'TAHUN' ."</th>";
 
-while($rowK = mysql_fetch_array($resultK))
+while($rowK = mysqli_fetch_array($resultK))
 
   {
 
@@ -391,11 +393,11 @@ echo "<th bgcolor='#99FF33'>". 'JUMLAH' ."</th>";
 
 echo "</tr>";
 
-while($row = mysql_fetch_array($result))
+while($row = mysqli_fetch_array($result))
 
   {
 
-$resultK1 = mysql_query("SELECT id from jabatan where kat_jabatan=1 order by rank asc");	  
+$resultK1 = mysqli_query($link, "SELECT id from jabatan where kat_jabatan=1 order by rank asc");
 
 //coding for count total permohonan mengikut jenis bantuan
 
@@ -411,7 +413,7 @@ echo "<td>&nbsp;&nbsp;Jumlah Kutipan Tahun " . $row['tahun'] . "&nbsp;</td>";
 
 $jumlah=0;
 
-while($rowK1 = mysql_fetch_array($resultK1))
+while($rowK1 = mysqli_fetch_array($resultK1))
 
   {
 
@@ -421,15 +423,15 @@ while($rowK1 = mysql_fetch_array($resultK1))
 
 		//coding dari mun ////
 
-		//  $query04 = mysql_query("select sum(total_bank_in) from slip_bank_pzm where no_slip_bank='$no_slip_bank'") or die(mysql_error());
+		//  $query04 = mysqli_query($link, "select sum(total_bank_in) from slip_bank_pzm where no_slip_bank='$no_slip_bank'") or die(mysqli_error($link));
 
-		//$row04 = mysql_fetch_array($query04);
+		//$row04 = mysqli_fetch_array($query04);
 
 		//$bayaran_rm_04 = $row04[0] + $bayaran_rm_04;
 
 
 		//result keluarkan bayaran
-	  $result1 = mysql_query("select sum(bayaran) 
+	  $result1 = mysqli_query($link, "select sum(bayaran)
 				from bayaran_resit
 	  join bayaran_bulan on bayaran_resit.id_bayaran_bulan=bayaran_bulan.id
 	  left join hotels on bayaran_bulan.id_hotel=hotels.id
@@ -441,7 +443,7 @@ while($rowK1 = mysql_fetch_array($resultK1))
 
 		");
 
-	  $row1 = mysql_fetch_array($result1 );
+	  $row1 = mysqli_fetch_array($result1 );
 	  $num_rows = $row1[0];
 
 	  $jumlah = $jumlah + $num_rows;
@@ -460,15 +462,15 @@ echo "<td align='center'><b>" . number_format($jumlah,2) . "</b>&nbsp;</td>";
 echo "</tr>";}
 echo "<tr bgcolor=#FFFFFF onMouseOver=this.bgColor='#F5A9A9'; onMouseOut=this.bgColor='#FFFFFF';>";
 echo "<td align='right' colspan='2'>&nbsp;<strong>Jumlah Kutipan Terkumpul</strong>&nbsp;&nbsp;&nbsp;</td>";
-$resultK2 = mysql_query("select * from jabatan where kat_jabatan=1 order by rank asc");
+$resultK2 = mysqli_query($link, "select * from jabatan where kat_jabatan=1 order by rank asc");
 
-while($rowK2 = mysql_fetch_array($resultK2))
+while($rowK2 = mysqli_fetch_array($resultK2))
 
   {
 
 	  $id_pbt=$rowK2['id'];
 
-	  $result2 = mysql_query("select sum(bayaran) 
+	  $result2 = mysqli_query($link, "select sum(bayaran)
 				from bayaran_resit
 	  join bayaran_bulan on bayaran_resit.id_bayaran_bulan=bayaran_bulan.id
 	  left join hotels on bayaran_bulan.id_hotel=hotels.id
@@ -479,7 +481,7 @@ while($rowK2 = mysql_fetch_array($resultK2))
 		and hotels.status_hotel <> 3
 		");
 
-	  $row2 = mysql_fetch_array($result2);
+	  $row2 = mysqli_fetch_array($result2);
 
 	  $num_rows = $row2[0];
 	  $total_60 = $num_rows *60/100;
@@ -493,21 +495,21 @@ echo "<td align='center'><strong><font>" . number_format($totalKeseluruhan,2) . 
 echo "<tr bgcolor=#FFFFFF onMouseOver=this.bgColor='#F5A9A9'; onMouseOut=this.bgColor='#FFFFFF';>";
 echo "<td align='right' colspan='2' bgcolor='#99FF33'>&nbsp;<strong>Bahagian Kerajaan Negeri (60%)</strong>&nbsp;&nbsp;&nbsp;</td>";
 
-$resultK3 = mysql_query("select * from jabatan where kat_jabatan=1 order by rank asc");
+$resultK3 = mysqli_query($link, "select * from jabatan where kat_jabatan=1 order by rank asc");
 
-while($rowK3 = mysql_fetch_array($resultK3))
+while($rowK3 = mysqli_fetch_array($resultK3))
 
   {
 
 	  $id_pbt=$rowK3['id'];
 
-	  $result3 = mysql_query("select sum(bayaran) from bayaran_resit
+	  $result3 = mysqli_query($link, "select sum(bayaran) from bayaran_resit
 	  join bayaran_bulan on bayaran_resit.id_bayaran_bulan=bayaran_bulan.id
 	  where bayaran_resit.id_pbt=$id_pbt and bayaran_resit.status_resit <> 2
 	  and bayaran_resit.status_resit <> 3
 	  and bayaran_bulan.status_bayaran <> 2");
 
-	  $row3 = mysql_fetch_array($result3);
+	  $row3 = mysqli_fetch_array($result3);
 
 	  $num_rows = $row3[0];
 	  $total_60 = $num_rows *60/100;
@@ -528,12 +530,12 @@ echo "<BR>";echo "<BR>";
 //-------------------------------//TABLE UNTUK REPORT BAYARAN PBT KE UKT//////-------------------------------------------------
 
 //guna sql ni jika nak table tahun keluar based pada tarikh_bayar
-//$result = mysql_query("SELECT * from kunci_kn 
+//$result = mysqli_query($link, "SELECT * from kunci_kn
 //join kn_bayaran on kn_bayaran.id_kunci_kn = kunci_kn.id 
 //group by YEAR(kunci_kn.tarikh_bayar)
 //order by YEAR(kunci_kn.tarikh_bayar)
 //");
-$result = mysql_query("SELECT * from kunci_kn 
+$result = mysqli_query($link, "SELECT * from kunci_kn
 join kn_bayaran on kn_bayaran.id_kunci_kn = kunci_kn.id 
 group by kn_bayaran.tahun
 order by kn_bayaran.tahun
@@ -544,7 +546,7 @@ $n=1;
 
 $totalKeseluruhan = 0;
 $totalKeseluruhan_60 =0;
-$resultK = mysql_query("SELECT id,nama_singkat from jabatan where kat_jabatan=1 order by rank asc");
+$resultK = mysqli_query($link, "SELECT id,nama_singkat from jabatan where kat_jabatan=1 order by rank asc");
 echo "<tr>";
 echo "<td align='center' colspan='7'><br><br>LAPORAN PRESTASI PEMBAYARAN PBT KEPADA KERAJAAN NEGERI MELAKA&nbsp<br></td>";
 
@@ -555,7 +557,7 @@ echo "<th bgcolor='#99FF33'>".'BIL'."</th>";
 
 echo "<th bgcolor='#99FF33'>". 'TAHUN' ."</th>";
 
-while($rowK = mysql_fetch_array($resultK))
+while($rowK = mysqli_fetch_array($resultK))
 
   {
 
@@ -566,12 +568,12 @@ echo "<th bgcolor='#99FF33'>". 'JUMLAH' ."</th>";
 echo "</tr>";
 
 
-$resultT = mysql_query("SELECT * from kunci_kn group by year(tarikh_bayar)");
-while($rowT = mysql_fetch_array($resultT))
+$resultT = mysqli_query($link, "SELECT * from kunci_kn group by year(tarikh_bayar)");
+while($rowT = mysqli_fetch_array($resultT))
 
   {
 
-$resultK1 = mysql_query("SELECT id from jabatan where kat_jabatan=1 order by rank asc");	  
+$resultK1 = mysqli_query($link, "SELECT id from jabatan where kat_jabatan=1 order by rank asc");
 
 //coding for count total permohonan mengikut jenis bantuan
 
@@ -589,7 +591,7 @@ echo "<td>&nbsp;&nbsp;Jumlah Bayaran PBT Tahun " .date('Y',strtotime(str_replace
 
 $jumlah=0;
 
-while($rowK1 = mysql_fetch_array($resultK1))
+while($rowK1 = mysqli_fetch_array($resultK1))
 
   {
 
@@ -600,20 +602,20 @@ while($rowK1 = mysql_fetch_array($resultK1))
 
 		//coding dari mun ////
 
-		//  $query04 = mysql_query("select sum(total_bank_in) from slip_bank_pzm where no_slip_bank='$no_slip_bank'") or die(mysql_error());
+		//  $query04 = mysqli_query($link, "select sum(total_bank_in) from slip_bank_pzm where no_slip_bank='$no_slip_bank'") or die(mysqli_error($link));
 
-		//$row04 = mysql_fetch_array($query04);
+		//$row04 = mysqli_fetch_array($query04);
 
 		//$bayaran_rm_04 = $row04[0] + $bayaran_rm_04;
 
 
 		//result keluarkan bayaran
-	  $result1 = mysql_query("select sum(jumlah) from kn_bayaran
+	  $result1 = mysqli_query($link, "select sum(jumlah) from kn_bayaran
 	 join kunci_kn on kn_bayaran.id_kunci_kn = kunci_kn.id 
 	  where YEAR(kunci_kn.tarikh_bayar)=$tahun and kunci_kn.id_pbt=$id_pbt
 	  ");
 
-	  $row1 = mysql_fetch_array($result1 );
+	  $row1 = mysqli_fetch_array($result1 );
 	  $num_rows = $row1[0];
 
 	  $jumlah = $jumlah + $num_rows;
@@ -632,19 +634,19 @@ echo "<td align='center'><b>" . number_format($jumlah,2) . "</b>&nbsp;</td>";
 echo "</tr>";}
 echo "<tr bgcolor=#FFFFFF onMouseOver=this.bgColor='#F5A9A9'; onMouseOut=this.bgColor='#FFFFFF';>";
 echo "<td align='right' colspan='2'>&nbsp;<strong>Jumlah Bayaran Keseluruhan</strong>&nbsp;&nbsp;&nbsp;</td>";
-$resultK2 = mysql_query("select * from jabatan where kat_jabatan=1 order by rank asc");
+$resultK2 = mysqli_query($link, "select * from jabatan where kat_jabatan=1 order by rank asc");
 
-while($rowK2 = mysql_fetch_array($resultK2))
+while($rowK2 = mysqli_fetch_array($resultK2))
 
   {
 
 	  $id_pbt=$rowK2['id'];
 
-	  $result2 = mysql_query("select sum(jumlah) from kn_bayaran
+	  $result2 = mysqli_query($link, "select sum(jumlah) from kn_bayaran
 	 join kunci_kn on kn_bayaran.id_kunci_kn = kunci_kn.id 
 	  where kunci_kn.id_pbt=$id_pbt");
 
-	  $row2 = mysql_fetch_array($result2);
+	  $row2 = mysqli_fetch_array($result2);
 	  
 
 	  $num_rows = $row2[0];
@@ -659,29 +661,29 @@ echo "<td align='center'><strong><font>" . number_format($totalKeseluruhan,2) . 
 echo "<tr bgcolor=#FFFFFF onMouseOver=this.bgColor='#F5A9A9'; onMouseOut=this.bgColor='#FFFFFF';>";
 echo "<td align='right' colspan='2' bgcolor='#99FF33'>&nbsp;<strong>Jumlah Tunggakan PBT Kepada KN</strong>&nbsp;&nbsp;&nbsp;</td>";
 
-$resultK3 = mysql_query("select * from jabatan where kat_jabatan=1 order by rank asc");
+$resultK3 = mysqli_query($link, "select * from jabatan where kat_jabatan=1 order by rank asc");
 
-while($rowK3 = mysql_fetch_array($resultK3))
+while($rowK3 = mysqli_fetch_array($resultK3))
 
   {
 
 	  $id_pbt=$rowK3['id'];
 
-	  $result3 = mysql_query("select sum(jumlah) from kn_bayaran
+	  $result3 = mysqli_query($link, "select sum(jumlah) from kn_bayaran
 	 join kunci_kn on kn_bayaran.id_kunci_kn = kunci_kn.id 
 	  where kunci_kn.id_pbt=$id_pbt");
 
-	  $row3 = mysql_fetch_array($result3);
+	  $row3 = mysqli_fetch_array($result3);
 	  
 	  
 	  
-	  $result4 = mysql_query("select sum(bayaran) from bayaran_resit
+	  $result4 = mysqli_query($link, "select sum(bayaran) from bayaran_resit
 	  join bayaran_bulan on bayaran_resit.id_bayaran_bulan=bayaran_bulan.id
 	  where bayaran_resit.id_pbt=$id_pbt and bayaran_resit.status_resit <> 2
 	  and bayaran_resit.status_resit <> 3
 	  and bayaran_bulan.status_bayaran <> 2");
 
-	  $row4 = mysql_fetch_array($result4);
+	  $row4 = mysqli_fetch_array($result4);
 	  
 	  $num_rows4 = $row4[0];
 	  $num_rows3 = $row3[0];

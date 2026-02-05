@@ -306,7 +306,7 @@ public function kemaskini_password($id_hotel = null){
 			// $this->form_validation->set_error_delimiters('<span class="alert alert-error">', '</span>');
 			//$this->form_validation->set_rules('no_lesen','no. lesen', 'trim|required', 'xss_clean');
 			$this->form_validation->set_rules('katalaluan','katalaluan', 'trim|required', 'xss_clean');
-			$katalaluan = mysql_real_escape_string($this->input->post('katalaluan', TRUE));
+			$katalaluan = $this->db->escape_str($this->input->post('katalaluan', TRUE));
 			$password = sha1($katalaluan);
 			if($this->input->post('btn_submit')){
 				if ($this->form_validation->run() == FALSE ){
